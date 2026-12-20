@@ -61,7 +61,7 @@ graph.push(...schema);
 const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---
 <!doctype html>
-<html lang={t.htmlLang} dir={t.dir}>
+<html lang={t.htmlLang} dir={t.dir} data-pop={String(!ur)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -94,10 +94,14 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     {!ur && (
-      <div class="langbar" data-langbar>
-        <a class="langbar-link" href={urHref} hreflang="ur-PK"><span class="langbar-ur" lang="ur" dir="rtl">اس ویب سائٹ کو اردو میں پڑھنے کے لیے یہاں کلک کریں</span><span class="langbar-en" lang="en" dir="ltr">Read this website in Urdu</span></a>
-        <button class="langbar-x" type="button" data-langbar-close aria-label={t.langbarClose}>×</button>
-      </div>
+      <aside class="langpop" data-langbar role="region" aria-label="Language / زبان" dir="rtl">
+        <p class="langpop-q" lang="ur">کیا آپ یہ صفحہ اردو میں دیکھنا چاہتے ہیں؟</p>
+        <p class="langpop-en" lang="en" dir="ltr">Would you like to view this page in Urdu?</p>
+        <div class="langpop-row">
+          <a class="langpop-btn" href={urHref} hreflang="ur-PK" lang="ur">اردو میں دیکھیں</a>
+          <button class="langpop-x" type="button" data-langbar-close aria-label={t.langbarClose}>×</button>
+        </div>
+      </aside>
     )}
     <div class="announce"><p>{t.announceBefore}<a href={waLink()} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{SITE.phoneDisplay}</bdi></a>{t.announceAfter}</p></div>
     <header class="site-header">

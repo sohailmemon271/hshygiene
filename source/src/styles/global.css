@@ -246,16 +246,19 @@ table.specs th{width:38%;color:var(--navy);font-weight:800;padding-right:16px}
 .foot-credit{flex-basis:100%;font-size:.78rem;opacity:.85}
 .foot-credit a{text-decoration:underline;text-underline-offset:2px}
 
-/* language bar (English pages) + English | اردو switch (every page) */
-.langbar{position:relative;background:#eaf6fb;border-bottom:1px solid var(--line);text-align:center;font-size:.95rem}
-.langbar-link{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px;padding:5px 48px;color:var(--navy);font-weight:700;text-decoration:none;line-height:1.9}
-.langbar-link:hover{background:#dff0f8;color:var(--navy)}
-.langbar-link:hover span{text-decoration:underline}
-.langbar-ur{font-family:var(--font-ur)}
-.langbar-en{font-family:var(--font);font-weight:600;font-size:.82rem;color:var(--muted)}
-.langbar-x{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--navy);font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
-.langbar-x:hover{background:rgba(9,43,96,.1)}
-.no-langbar .langbar{display:none}
+/* Urdu popup (English pages): slides up from the bottom. English | اردو switch lives in the header (every page). */
+.langpop{display:none}
+.js .langpop{display:block;position:fixed;z-index:60;left:50%;bottom:16px;width:min(440px,100% - 24px);transform:translateX(-50%);background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:16px 20px 14px;box-shadow:0 24px 50px -16px rgba(9,43,96,.65);animation:langpop-in .55s cubic-bezier(.2,.8,.2,1) 1.2s backwards}
+@keyframes langpop-in{from{transform:translate(-50%,140%);opacity:0}}
+.no-langbar .langpop{display:none!important}
+.langpop-q{margin:0;font-family:var(--font-ur);font-size:1.15rem;font-weight:700;line-height:2}
+.langpop-en{margin:0 0 10px;font-size:.8rem;color:#bcd0ea;text-align:right}
+.langpop-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.langpop-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 26px;border-radius:14px;background:#f6a623;color:#1b1500;font-family:var(--font-ur);font-weight:800;font-size:1.05rem;line-height:1.9;text-decoration:none}
+.langpop-btn:hover{background:#ffb83d;color:#1b1500}
+.langpop-x{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
+.langpop-x:hover{background:rgba(255,255,255,.14)}
+html[data-pop=true]:not(.no-langbar) .fab{bottom:178px}
 .lang-switch{display:inline-flex;align-items:stretch;border:2px solid var(--navy);border-radius:999px;overflow:hidden;font-size:.8rem;font-weight:800;margin-inline-end:4px}
 .lang-switch a,.lang-switch span{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 11px;text-decoration:none;color:var(--navy);background:#fff;line-height:1.2}
 .lang-switch [lang=ur]{font-family:var(--font-ur);font-size:.95rem;line-height:1.7}
