@@ -16,5 +16,8 @@ npm run export     # copy dist/ into the repo root for GitHub Pages
 - `public/` robots.txt, llms.txt, CNAME, favicons, OG image
 - `docs/` COMPETITOR_ANALYSIS · SEO_STRATEGY · KEYWORD_MAPPING · DEPLOYMENT_GUIDE · PRODUCT_MANAGEMENT_GUIDE · TESTING_REPORT · **OWNER_APPROVALS**
 
+## Languages
+English at `/` and Urdu (RTL, Noto Nastaliq) at `/ur/`. Every English page has an Urdu twin; `hreflang` tags and the sitemap link them. Add a product in `products.ts` with an `ur:` block to get its Urdu page automatically. UI strings: `src/i18n/ui.ts`; Urdu pages: `src/pages/ur/`.
+
 ## Principles
 No invented prices, claims, addresses, reviews or certifications. Policies are drafts pending owner/legal review. Never commit secrets or customer data.

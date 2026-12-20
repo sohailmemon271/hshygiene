@@ -1,0 +1,87 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import UrBase from '../../../layouts/UrBase.astro';
+import Icon from '../../../components/Icon.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { publishedProducts, categoryOf, catT, prodT, priceLabel } from '../../../data/products';
+import { SITE, abs } from '../../../data/site';
+
+export function getStaticPaths() {
+  return publishedProducts().map((p) => ({ params: { slug: p.slug }, props: { p0: p } }));
+}
+const { p0 } = Astro.props;
+const p = prodT(p0, 'ur');
+const cat = catT(categoryOf(p0.category), 'ur');
+const url = `/ur/products/${p0.slug}/`;
+const related = publishedProducts().filter((x) => x.slug !== p0.slug).sort((a, b) => Number(b.category === p0.category) - Number(a.category === p0.category)).slice(0, 3);
+const og = await getImage({ src: p.images[0].src, width: 1200, format: 'jpg' });
+const imgUrls = await Promise.all(p.images.map(async (i) => abs((await getImage({ src: i.src, width: 1200, format: 'jpg' })).src)));
+const schema = {
+  '@type': 'Product', '@id': `${abs(url)}#product`, name: p.name, description: p.seoDescription, image: imgUrls, inLanguage: 'ur-PK',
+  category: cat.name, url: abs(url), brand: { '@type': 'Brand', name: SITE.name },
+  ...(p0.pricePKR ? { offers: { '@type': 'Offer', priceCurrency: 'PKR', price: p0.pricePKR, url: abs(url) } } : {}),
+};
+const hasVariants = p.variants.length > 1;
+---
+<UrBase title={p.seoTitle} description={p.seoDescription} path={url} image={og.src} ogType="product"
+  breadcrumbs={[{ name: 'شاپ', path: '/ur/shop/' }, { name: cat.name, path: `/ur/shop/${p0.category}/` }, { name: p.name, path: url }]} schema={[schema]}>
+  <div class="container pdp" data-product data-id={p0.slug} data-name={p0.name} data-name-ur={p.name} data-url={`${SITE.url}${url}`} data-multi={String(hasVariants)}>
+    <div>
+      <div class="gallery-main">
+        {p.images.map((img, i) => (
+          <div data-slide hidden={i !== 0}>
+            <Picture src={img.src} alt={img.alt} widths={[480, 760, 1020]} sizes="(min-width: 880px) 560px, 92vw" formats={['avif']} fallbackFormat="webp" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+          </div>
+        ))}
+      </div>
+      {p.images.length > 1 && (
+        <div class="thumbs" role="group" aria-label="پروڈکٹ کی تصاویر">
+          {p.images.map((img, i) => <button class="thumb" type="button" data-thumb={i} aria-current={i === 0 ? 'true' : 'false'} aria-label={`تصویر ${i + 1} دکھائیں`}><Picture src={img.src} alt="" widths={[168]} sizes="84px" formats={['webp']} fallbackFormat="webp" loading="lazy" /></button>)}
+        </div>
+      )}
+    </div>
+
+    <div>
+      <p class="p-cat"><a href={`/ur/shop/${p0.category}/`} style="color:inherit;text-decoration:none">{cat.name}</a></p>
+      <h1>{p.name}</h1>
+      <p class="price-big" data-price>{priceLabel(p, 'ur')}</p>
+      {p.description.map((d) => <p>{d}</p>)}
+
+      {hasVariants ? (
+        <fieldset class="opts"><legend>ویریئنٹ منتخب کریں</legend>
+          <div class="opt-list">
+            {p.variants.map((v, i) => <label class="opt"><input type="radio" name="variant" value={v.id} checked={i === 0} /><span><i class="swatch" style={`--sw:${v.swatch}`}></i>{v.label}</span></label>)}
+          </div>
+        </fieldset>
+      ) : (
+        <input type="hidden" name="variant" value={p.variants[0].id} />
+      )}
+
+      <div class="opts"><p style="font-weight:800;color:var(--navy);margin-bottom:10px" id="qty-l">مقدار</p>
+        <div class="qty" role="group" aria-labelledby="qty-l" dir="ltr"><button type="button" data-q="-1" aria-label="مقدار کم کریں">−</button><input type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="مقدار" data-qty /><button type="button" data-q="1" aria-label="مقدار بڑھائیں">+</button></div>
+      </div>
+
+      <div class="buy">
+        <button class="btn btn-primary" type="button" data-add><Icon name="bag" size={18} /> بیگ میں شامل کریں</button>
+        <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> واٹس ایپ پر آرڈر کریں</a>
+      </div>
+      <p class="added" role="status" aria-live="polite" data-added></p>
+      <p class="note">اس سے آرڈر کی انکوائری بھیجی جاتی ہے۔ آپ کا آرڈر صرف اسی وقت کنفرم ہوتا ہے جب HS Hygiene واٹس ایپ پر قیمت، دستیابی اور ڈیلیوری آپ سے کنفرم کر لے۔</p>
+
+      <h2 style="font-size:1.2rem;margin-top:28px">پروڈکٹ کی تفصیل</h2>
+      <table class="specs"><tbody>
+        {(p.specs ?? []).map((s) => <tr><th scope="row">{s.label}</th><td>{s.value}</td></tr>)}
+      </tbody></table>
+      {p.sizeNote && <p class="note">{p.sizeNote}</p>}
+      <p class="note">اجزا، استعمال کا طریقہ اور حفاظتی معلومات تصدیق کے بعد شامل کی جائیں گی۔ پروڈکٹ کی تصاویر فراہم کردہ ہیں اور اصل پیکنگ مختلف ہو سکتی ہے۔</p>
+    </div>
+  </div>
+
+  {related.length > 0 && (
+    <section class="section alt"><div class="container">
+      <div class="sec-head"><h2>یہ بھی پسند آ سکتا ہے</h2></div>
+      <div class="grid shop-grid">{related.map((r) => <ProductCard product={r} lang="ur" />)}</div>
+    </div></section>
+  )}
+  <script>import '../../../scripts/product.ts';</script>
+</UrBase>

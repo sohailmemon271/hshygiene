@@ -1,4 +1,4 @@
-// Menu toggle, scroll reveal and pointer tilt. Everything degrades gracefully without JS.
+// Language bar dismiss, menu toggle, scroll reveal and pointer tilt. Everything degrades gracefully without JS.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');
@@ -6,7 +6,7 @@ const nav = document.getElementById('nav');
 menuBtn?.addEventListener('click', () => {
   const open = nav!.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menuBtn.setAttribute('aria-label', (open ? menuBtn.dataset.labelClose : menuBtn.dataset.labelOpen) || (open ? 'Close menu' : 'Open menu'));
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && nav?.classList.contains('open')) { nav.classList.remove('open'); menuBtn?.setAttribute('aria-expanded', 'false'); menuBtn?.focus(); }
@@ -35,3 +35,8 @@ if (!reduce && window.matchMedia('(pointer: fine)').matches) {
     el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
   });
 }
+
+document.querySelector('[data-langbar-close]')?.addEventListener('click', () => {
+  document.documentElement.classList.add('no-langbar');
+  try { localStorage.setItem('hs-langbar', 'x'); } catch { /* storage unavailable: hide for this page only */ }
+});

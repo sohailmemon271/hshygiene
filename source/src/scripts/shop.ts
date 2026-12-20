@@ -15,7 +15,7 @@ if (root) {
       c.hidden = !ok;
       if (ok) { n++; c.classList.add('in'); }
     });
-    count.textContent = `${n} product${n === 1 ? '' : 's'}`;
+    count.textContent = root.dataset.lang === 'ur' ? (n === 1 ? '1 پروڈکٹ' : `${n} پروڈکٹس`) : `${n} product${n === 1 ? '' : 's'}`;
     empty.hidden = n > 0;
   };
   chips.forEach((b) => b.addEventListener('click', () => {

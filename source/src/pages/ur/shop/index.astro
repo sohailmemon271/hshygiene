@@ -1,0 +1,35 @@
+---
+import UrBase from '../../../layouts/UrBase.astro';
+import Icon from '../../../components/Icon.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { publishedProducts, liveCategories, catT, prodT } from '../../../data/products';
+import { waLink } from '../../../data/site';
+const products = publishedProducts();
+const cats = liveCategories();
+const listSchema = { '@type': 'CollectionPage', name: 'HS Hygiene پروڈکٹس', url: 'https://hshygiene.com/ur/shop/', inLanguage: 'ur-PK', mainEntity: { '@type': 'ItemList', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://hshygiene.com/ur/products/${p.slug}/`, name: prodT(p, 'ur').name })) } };
+---
+<UrBase
+  title="کراچی میں ہینڈ واش اور ڈش واش خریدیں | HS Hygiene"
+  description="HS Hygiene کا ہینڈ واش اور ڈش واش لیکوئڈ دیکھیں۔ رینج میں تلاش کریں، اپنا ویریئنٹ منتخب کریں اور کراچی، پاکستان میں واٹس ایپ پر آرڈر کی انکوائری بھیجیں۔"
+  path="/ur/shop/"
+  breadcrumbs={[{ name: 'شاپ', path: '/ur/shop/' }]}
+  schema={[listSchema]}
+>
+  <section class="page-hero"><div class="container"><span class="eyebrow">شاپ</span><h1>HS Hygiene کی پروڈکٹس</h1><p class="lead">آپ کے باورچی خانے اور باتھ روم کے لیے گھریلو دیکھ بھال کی ضروری اشیا۔ قیمت واٹس ایپ پر پوچھنے پر بتائی جاتی ہے۔</p></div></section>
+  <section class="section" style="padding-top:28px" data-shop data-lang="ur">
+    <div class="container">
+      <div class="toolbar">
+        <div class="search" role="search"><Icon name="search" size={20} /><label class="sr" for="q">پروڈکٹس تلاش کریں</label><input id="q" type="search" placeholder="پروڈکٹس تلاش کریں" autocomplete="off" data-q /></div>
+        <div class="chips" role="group" aria-label="کیٹیگری کے مطابق فلٹر">
+          <button class="chip" type="button" data-cat="all" aria-pressed="true">سب</button>
+          {cats.map((c) => <button class="chip" type="button" data-cat={c.slug} aria-pressed="false">{catT(c, 'ur').name}</button>)}
+        </div>
+      </div>
+      <p class="result-note" role="status" aria-live="polite" data-count>{products.length === 1 ? '1 پروڈکٹ' : `${products.length} پروڈکٹس`}</p>
+      <div class="grid shop-grid">{products.map((p) => <ProductCard product={p} lang="ur" />)}</div>
+      <div class="empty" data-empty hidden>آپ کی تلاش سے کوئی پروڈکٹ نہیں ملی۔ <a href={waLink('السلام علیکم HS Hygiene، میں ایک پروڈکٹ تلاش کر رہا/رہی ہوں۔')} target="_blank" rel="noopener noreferrer">ہم سے واٹس ایپ پر پوچھیں</a>۔</div>
+      <p class="note" style="margin-top:32px">ٹوائلٹ کلینر یا کچھ اور چاہیے؟ وہ جلد آ رہا ہے۔ <a href={waLink('السلام علیکم HS Hygiene، براہِ کرم نئی پروڈکٹس کے بارے میں بتائیں۔')} target="_blank" rel="noopener noreferrer">واٹس ایپ پر پوچھیں</a>۔</p>
+    </div>
+  </section>
+  <script>import '../../../scripts/shop.ts';</script>
+</UrBase>

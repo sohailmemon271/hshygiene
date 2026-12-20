@@ -8,11 +8,36 @@ import hwBlueOrange from '../assets/products/hand-wash-blue-orange.jpg';
 import dwBottle from '../assets/products/dish-wash-lemon.jpg';
 import dwDetail from '../assets/products/dish-wash-lemon-detail.jpg';
 
+import type { Lang } from '../i18n/ui';
+
 export type CategorySlug = 'hand-wash' | 'dish-wash' | 'toilet-cleaner';
 
 export interface Variant { id: string; label: string; swatch?: string }
 export interface ProductImage { src: ImageMetadata; alt: string }
+/** Urdu copy for a product. Variant labels are keyed by variant id. */
+export interface ProductUr {
+  name: string;
+  summary: string;
+  description: string[];
+  variants?: Record<string, string>;
+  size?: string;
+  sizeNote?: string;
+  imageAlts?: string[];
+  seoTitle: string;
+  seoDescription: string;
+  specs?: { label: string; value: string }[];
+}
+export interface CategoryUr {
+  name: string;
+  h1: string;
+  intro: string;
+  blurb: string;
+  seoTitle: string;
+  seoDescription: string;
+}
 export interface Product {
+  /** Urdu translation (shown on /ur/ pages). Edit together with the English fields. */
+  ur?: ProductUr;
   slug: string;
   name: string;
   category: CategorySlug;
@@ -34,6 +59,7 @@ export interface Product {
 }
 
 export interface Category {
+  ur?: CategoryUr;
   slug: CategorySlug;
   name: string;
   h1: string;
@@ -55,6 +81,16 @@ export const CATEGORIES: Category[] = [
     seoTitle: 'Liquid Hand Wash in Karachi | HS Hand Wash – HS Hygiene',
     seoDescription:
       'Browse HS Hand Wash by HS Hygiene: pump-bottle liquid hand wash in blue, orange, transparent, purple and pink. Request prices and order on WhatsApp in Karachi, Pakistan.',
+    ur: {
+      name: 'ہینڈ واش',
+      h1: 'کراچی، پاکستان میں لیکوئڈ ہینڈ واش',
+      blurb: 'پمپ بوتل میں لیکوئڈ ہینڈ واش، پانچ رنگوں میں۔',
+      intro:
+        'HS Hand Wash پمپ ڈسپنسر بوتل میں آتا ہے اور پانچ رنگوں میں دستیاب ہے۔ نیچے پوری رینج دیکھیں، اپنا رنگ منتخب کریں اور واٹس ایپ پر اپنی آرڈر انکوائری بھیجیں۔',
+      seoTitle: 'ہینڈ واش کراچی | HS Hand Wash لیکوئڈ ہینڈ واش – HS Hygiene',
+      seoDescription:
+        'HS Hygiene کا HS Hand Wash دیکھیں: نیلے، نارنجی، شفاف، جامنی اور گلابی رنگ کی پمپ بوتلوں میں لیکوئڈ ہینڈ واش۔ کراچی، پاکستان میں قیمت پوچھیں اور واٹس ایپ پر آرڈر کریں۔',
+    },
   },
   {
     slug: 'dish-wash',
@@ -66,6 +102,16 @@ export const CATEGORIES: Category[] = [
     seoTitle: 'Dishwashing Liquid in Karachi | HS Dish Wash Lemon – HS Hygiene',
     seoDescription:
       'HS Dish Wash lemon dishwashing liquid by HS Hygiene. See the product, request the price and order on WhatsApp in Karachi, Pakistan. Bulk inquiries welcome.',
+    ur: {
+      name: 'ڈش واش',
+      h1: 'کراچی، پاکستان میں ڈش واش لیکوئڈ',
+      blurb: 'روزمرہ باورچی خانے کے استعمال کے لیے لیمن (لیموں) ڈش واش لیکوئڈ۔',
+      intro:
+        'HS Dish Wash روزمرہ باورچی خانے کے استعمال کے لیے لیمن ویریئنٹ کا ڈش واش لیکوئڈ ہے۔ پروڈکٹ دیکھیں، پیک چیک کریں اور واٹس ایپ پر اپنی آرڈر انکوائری بھیجیں۔',
+      seoTitle: 'ڈش واش لیکوئڈ کراچی | HS Dish Wash لیمن – HS Hygiene',
+      seoDescription:
+        'HS Hygiene کا HS Dish Wash لیمن ڈش واش لیکوئڈ۔ پروڈکٹ دیکھیں، قیمت پوچھیں اور کراچی، پاکستان میں واٹس ایپ پر آرڈر کریں۔ تھوک اور بلک انکوائری کا خیرمقدم ہے۔',
+    },
   },
   {
     slug: 'toilet-cleaner',
@@ -76,6 +122,14 @@ export const CATEGORIES: Category[] = [
     intro: 'Toilet cleaner is coming soon. Ask us on WhatsApp for updates.',
     seoTitle: 'Toilet Cleaner – HS Hygiene',
     seoDescription: 'Toilet cleaner from HS Hygiene is coming soon.',
+    ur: {
+      name: 'ٹوائلٹ کلینر',
+      h1: 'ٹوائلٹ کلینر',
+      blurb: 'جلد آ رہا ہے۔ واٹس ایپ پر پوچھیں۔',
+      intro: 'ٹوائلٹ کلینر جلد آ رہا ہے۔ تازہ اطلاع کے لیے واٹس ایپ پر پوچھیں۔',
+      seoTitle: 'ٹوائلٹ کلینر – HS Hygiene',
+      seoDescription: 'HS Hygiene کا ٹوائلٹ کلینر جلد آ رہا ہے۔',
+    },
   },
 ];
 
@@ -113,6 +167,30 @@ export const PRODUCTS: Product[] = [
       { label: 'Pack size', value: 'Ask on WhatsApp' },
       { label: 'Price', value: 'Request price on WhatsApp' },
     ],
+    ur: {
+      name: 'ایچ ایس ہینڈ واش',
+      summary: 'پمپ ڈسپنسر بوتل میں لیکوئڈ ہینڈ واش۔ پانچ رنگوں میں دستیاب۔',
+      description: [
+        'HS Hand Wash ایک لیکوئڈ ہینڈ واش ہے جو HS لوگو والی پمپ ڈسپنسر بوتل میں فراہم کیا جاتا ہے۔',
+        'یہ پانچ رنگوں میں دستیاب ہے: نیلا، نارنجی، شفاف، جامنی اور گلابی۔',
+        'موجودہ پیک سائز، خوشبو کی تفصیل اور قیمتوں کے لیے ہم سے واٹس ایپ پر پوچھیں۔',
+      ],
+      variants: { blue: 'نیلا', orange: 'نارنجی', transparent: 'شفاف', purple: 'جامنی', pink: 'گلابی' },
+      imageAlts: [
+        'نیلے، نارنجی، شفاف، جامنی اور گلابی رنگ کی HS Hand Wash پمپ بوتلیں',
+        'نیلے اور نارنجی رنگ کی HS Hand Wash پمپ بوتلیں',
+      ],
+      seoTitle: 'ایچ ایس ہینڈ واش – کراچی میں لیکوئڈ ہینڈ واش | HS Hygiene',
+      seoDescription:
+        'HS Hand Wash لیکوئڈ ہینڈ واش نیلی، نارنجی، شفاف، جامنی اور گلابی پمپ بوتلوں میں۔ کراچی، پاکستان میں قیمت پوچھیں اور واٹس ایپ پر آرڈر کریں۔',
+      specs: [
+        { label: 'کیٹیگری', value: 'لیکوئڈ ہینڈ واش' },
+        { label: 'کنٹینر', value: 'پمپ ڈسپنسر بوتل' },
+        { label: 'رنگ', value: 'نیلا، نارنجی، شفاف، جامنی، گلابی' },
+        { label: 'پیک سائز', value: 'واٹس ایپ پر پوچھیں' },
+        { label: 'قیمت', value: 'قیمت واٹس ایپ پر پوچھیں' },
+      ],
+    },
   },
   {
     slug: 'hs-dish-wash-lemon',
@@ -143,6 +221,32 @@ export const PRODUCTS: Product[] = [
       { label: 'Container', value: 'Squeeze bottle with green cap' },
       { label: 'Price', value: 'Request price on WhatsApp' },
     ],
+    ur: {
+      name: 'ایچ ایس ڈش واش – لیمن',
+      summary: 'لیمن ویریئنٹ ڈش واش لیکوئڈ، 500 ملی لیٹر کی اسکویز بوتل میں۔',
+      description: [
+        'HS Dish Wash روزمرہ باورچی خانے کے استعمال کے لیے ڈش واش لیکوئڈ ہے، لیمن ویریئنٹ میں۔',
+        'دکھایا گیا پیک 500 ملی لیٹر کی اسکویز بوتل ہے جس پر سبز ڈھکن اور HS Dish Wash کا لیبل ہے۔',
+        'موجودہ قیمتوں، دستیابی اور تھوک مقدار کے لیے ہم سے واٹس ایپ پر پوچھیں۔',
+      ],
+      variants: { lemon: 'لیمن' },
+      size: '500 ملی لیٹر',
+      sizeNote: 'سائز پیک کی تصویر کے مطابق ہے۔',
+      imageAlts: [
+        'چھینٹے اڑاتے پانی کے ساتھ HS Dish Wash لیمن ڈش واش لیکوئڈ کی 500 ملی لیٹر بوتل',
+        'تازہ لیموں، پلیٹوں اور گلاس کے ساتھ HS Dish Wash لیمن کی بوتل',
+      ],
+      seoTitle: 'ایچ ایس ڈش واش لیمن – کراچی میں ڈش واش لیکوئڈ | HS Hygiene',
+      seoDescription:
+        'HS Dish Wash لیمن ڈش واش لیکوئڈ، 500 ملی لیٹر پیک۔ کراچی، پاکستان میں قیمت پوچھیں اور واٹس ایپ پر آرڈر کریں۔ تھوک اور بلک انکوائری کا خیرمقدم ہے۔',
+      specs: [
+        { label: 'کیٹیگری', value: 'ڈش واش لیکوئڈ' },
+        { label: 'ویریئنٹ', value: 'لیمن' },
+        { label: 'پیک سائز', value: '500 ملی لیٹر (پیک کی تصویر کے مطابق)' },
+        { label: 'کنٹینر', value: 'سبز ڈھکن والی اسکویز بوتل' },
+        { label: 'قیمت', value: 'قیمت واٹس ایپ پر پوچھیں' },
+      ],
+    },
   },
   // Toilet cleaner is prepared but NOT published: the supplied images show third-party
   // (Harpic) branding. Add own-brand images + owner approval, then set published: true.
@@ -164,5 +268,27 @@ export const publishedProducts = () => PRODUCTS.filter((p) => p.published && p.i
 export const productsIn = (c: CategorySlug) => publishedProducts().filter((p) => p.category === c);
 export const liveCategories = () => CATEGORIES.filter((c) => productsIn(c.slug).length > 0);
 export const categoryOf = (slug: CategorySlug) => CATEGORIES.find((c) => c.slug === slug)!;
-export const priceLabel = (p: Product) =>
-  p.pricePKR ? `Rs. ${p.pricePKR.toLocaleString('en-PK')}` : 'Request price on WhatsApp';
+export const priceLabel = (p: Product, lang: Lang = 'en') =>
+  p.pricePKR ? `Rs. ${p.pricePKR.toLocaleString('en-PK')}` : lang === 'ur' ? 'قیمت واٹس ایپ پر پوچھیں' : 'Request price on WhatsApp';
+
+/** Category as shown in the given language (English object is returned unchanged). */
+export const catT = (c: Category, lang: Lang): Category => (lang === 'ur' && c.ur ? { ...c, ...c.ur } : c);
+
+/** Product as shown in the given language (English object is returned unchanged). */
+export const prodT = (p: Product, lang: Lang): Product => {
+  if (lang !== 'ur' || !p.ur) return p;
+  const u = p.ur;
+  return {
+    ...p,
+    name: u.name,
+    summary: u.summary,
+    description: u.description,
+    size: u.size ?? p.size,
+    sizeNote: u.sizeNote ?? p.sizeNote,
+    seoTitle: u.seoTitle,
+    seoDescription: u.seoDescription,
+    specs: u.specs ?? p.specs,
+    variants: p.variants.map((v) => ({ ...v, label: u.variants?.[v.id] ?? v.label })),
+    images: p.images.map((im, i) => ({ ...im, alt: u.imageAlts?.[i] ?? im.alt })),
+  };
+};

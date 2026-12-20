@@ -1,0 +1,29 @@
+---
+import UrBase from '../../layouts/UrBase.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, waLink } from '../../data/site';
+const msg = 'السلام علیکم HS Hygiene، مجھے ہول سیل / بلک کا ریٹ چاہیے۔\nکاروبار کا نام:\nمطلوبہ پروڈکٹس:\nمقدار:\nڈیلیوری ایریا:';
+---
+<UrBase title="کراچی میں ہول سیل صفائی کی مصنوعات | بلک ہینڈ واش اور ڈش واش – HS Hygiene" description="کراچی میں HS Hygiene کے ہینڈ واش اور ڈش واش لیکوئڈ کی بلک اور ہول سیل انکوائری۔ دستیاب آپشنز کے لیے واٹس ایپ پر اپنی پروڈکٹس اور مقدار بتائیں۔" path="/ur/wholesale/" breadcrumbs={[{ name: 'ہول سیل', path: '/ur/wholesale/' }]}>
+  <section class="page-hero"><div class="container"><span class="eyebrow">ہول سیل اور بلک</span><h1>صفائی کی مصنوعات کی سپلائی انکوائری، کراچی</h1><p class="lead">دکانیں، دفاتر، ادارے اور ری سیلرز HS Hand Wash اور HS Dish Wash کی بلک مقدار کے بارے میں پوچھ سکتے ہیں۔</p></div></section>
+  <section class="section" style="padding-top:28px"><div class="container split">
+    <div>
+      <h2>بلک انکوائری کیسے کام کرتی ہے</h2>
+      <ol>
+        <li>ہمیں اپنے کاروبار کا نام، مطلوبہ پروڈکٹس اور مقدار بھیجیں۔</li>
+        <li>اپنا ڈیلیوری ایریا بتائیں۔</li>
+        <li>ہم واٹس ایپ پر دستیاب آپشنز، قیمت اور ڈیلیوری کی تفصیل کے ساتھ جواب دیتے ہیں۔</li>
+      </ol>
+      <p>پیک سائز، کم از کم آرڈر کی مقدار اور بلک قیمت آپ کے پوچھنے پر HS Hygiene کنفرم کرتا ہے۔ ہم غیر تصدیق شدہ اعداد و شمار شائع نہیں کرتے۔</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> بلک ریٹ پوچھیں</a>
+        <a class="btn btn-ghost" href="/ur/contact/?type=wholesale">انکوائری فارم استعمال کریں</a>
+      </div>
+    </div>
+    <div class="grid" style="gap:16px">
+      <a class="why" href="/ur/shop/hand-wash/" style="text-decoration:none"><h3>ہینڈ واش</h3><p>نیلی، نارنجی، شفاف، جامنی اور گلابی پمپ بوتلیں۔</p></a>
+      <a class="why" href="/ur/shop/dish-wash/" style="text-decoration:none"><h3>ڈش واش</h3><p>لیمن ڈش واش لیکوئڈ، 500 ملی لیٹر پیک دکھایا گیا ہے۔</p></a>
+      <p class="note">کوئی اور چیز چاہیے؟ <a href={waLink('السلام علیکم HS Hygiene، کیا آپ دوسری پروڈکٹس بھی سپلائی کر سکتے ہیں؟')} target="_blank" rel="noopener noreferrer">واٹس ایپ پر پوچھیں (<bdi dir="ltr">{SITE.phoneDisplay}</bdi>)</a>۔</p>
+    </div>
+  </div></section>
+</UrBase>

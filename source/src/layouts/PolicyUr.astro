@@ -1,0 +1,18 @@
+---
+import UrBase from './UrBase.astro';
+import { POLICIES, SITE } from '../data/site';
+import { UI, localePath } from '../i18n/ui';
+interface Props { title: string; description: string; path: string; h1: string }
+const { title, description, path, h1 } = Astro.props;
+const t = UI.ur;
+const others = POLICIES.filter((p) => localePath(p.href, 'ur') !== path);
+---
+<UrBase title={title} description={description} path={path} breadcrumbs={[{ name: h1, path }]}>
+  <section class="page-hero"><div class="container"><span class="eyebrow">{t.policyEyebrow}</span><h1>{h1}</h1><p class="note">{t.lastUpdated} {t.lastUpdatedDate}</p></div></section>
+  <div class="container"><article class="prose">
+    {SITE.policyReviewPending && <p class="notice"><strong>{t.reviewTitle}</strong>{t.reviewBody}</p>}
+    <slot />
+    <hr style="border:0;border-top:1px solid var(--line);margin:36px 0 18px" />
+    <p class="note">{t.otherPolicies} {others.map((p, i) => <><a href={localePath(p.href, 'ur')}>{t.policies[p.key]}</a>{i < others.length - 1 ? ' · ' : ''}</>)}</p>
+  </article></div>
+</UrBase>

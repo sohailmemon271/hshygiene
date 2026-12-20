@@ -1,0 +1,53 @@
+---
+import UrBase from '../../layouts/UrBase.astro';
+import Icon from '../../components/Icon.astro';
+import { publishedProducts, prodT } from '../../data/products';
+import { SITE, waLink } from '../../data/site';
+const products = publishedProducts();
+---
+<UrBase title="HS Hygiene سے رابطہ | واٹس ایپ اور فون، کراچی" description="پروڈکٹ کی انکوائری، قیمت، تھوک مقدار یا ریفنڈ میں مدد کے لیے HS Hygiene سے واٹس ایپ 0321 2116197 پر رابطہ کریں۔ اپنا واٹس ایپ پیغام تیار کرنے کے لیے فارم استعمال کریں۔" path="/ur/contact/" breadcrumbs={[{ name: 'رابطہ', path: '/ur/contact/' }]}
+  schema={[{ '@type': 'ContactPage', url: 'https://hshygiene.com/ur/contact/', name: 'HS Hygiene سے رابطہ', inLanguage: 'ur-PK' }]}>
+  <section class="page-hero"><div class="container"><span class="eyebrow">رابطہ</span><h1>ہم بس ایک پیغام کی دوری پر ہیں</h1><p class="lead">HS Hygiene تک پہنچنے کا سب سے تیز طریقہ واٹس ایپ ہے: <bdi dir="ltr">{SITE.phoneDisplay}</bdi>۔</p></div></section>
+  <section class="section" style="padding-top:28px"><div class="container contact-grid">
+    <div class="stack">
+      <div class="panel"><h2 style="font-size:1.4rem">ہم سے براہِ راست رابطہ کریں</h2>
+        <div class="stack">
+          <a class="btn btn-wa" href={waLink('السلام علیکم HS Hygiene، مجھے ایک سوال پوچھنا ہے۔')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> واٹس ایپ <bdi dir="ltr">{SITE.phoneDisplay}</bdi></a>
+          <a class="btn btn-ghost" href={`tel:${SITE.phoneIntl}`}><Icon name="phone" size={18} /> کال کریں <bdi dir="ltr">{SITE.phoneDisplay}</bdi></a>
+        </div>
+        <p class="hint" style="margin-top:14px">بین الاقوامی فارمیٹ: <bdi dir="ltr">{SITE.phoneIntl}</bdi></p>
+      </div>
+      <div class="panel"><h2 style="font-size:1.2rem">ریفنڈ چاہیے؟</h2><p>فارم میں “ریفنڈ میں مدد” منتخب کریں، یا <a href="/ur/refund-policy/">ریفنڈ اور واپسی کی پالیسی</a> پڑھیں۔ خراب شدہ اشیا کی صورت میں فوراً واٹس ایپ پر پروڈکٹ اور پیکنگ کی تصاویر بھیجیں۔</p></div>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:1.4rem">پیغام بھیجیں</h2>
+      <p class="hint" style="margin-bottom:16px">یہ فارم واٹس ایپ کا پیغام تیار کرتا ہے۔ جب تک آپ واٹس ایپ کے اندر بھیجیں کا بٹن نہ دبائیں، کچھ نہیں بھیجا جاتا۔</p>
+      <form class="form" data-contact novalidate>
+        <label>یہ کس بارے میں ہے؟
+          <select name="type"><option value="general">عمومی انکوائری</option><option value="product">پروڈکٹ کی انکوائری</option><option value="wholesale">ہول سیل / بلک انکوائری</option><option value="refund">ریفنڈ میں مدد</option></select>
+        </label>
+        <div class="row">
+          <label>آپ کا نام<input name="name" type="text" required autocomplete="name" /></label>
+          <label>فون (اختیاری)<input name="phone" type="tel" autocomplete="tel" dir="ltr" /></label>
+        </div>
+        <label data-for="wholesale">کاروبار کا نام<input name="business" type="text" /></label>
+        <label data-for="product wholesale refund" hidden>پروڈکٹ
+          <input name="product" type="text" list="plist" placeholder="مثلاً HS Hand Wash" />
+          <datalist id="plist">{products.map((p) => <option value={p.name} />)}</datalist>
+        </label>
+        <div class="row" data-for="wholesale" hidden>
+          <label>مطلوبہ مقدار<input name="quantity" type="text" /></label>
+          <label>ڈیلیوری ایریا<input name="area" type="text" /></label>
+        </div>
+        <div class="row" data-for="refund" hidden>
+          <label>آرڈر کا حوالہ (اگر ہو)<input name="order" type="text" /></label>
+          <label>درخواست کی وجہ<input name="reason" type="text" required /></label>
+        </div>
+        <label>پیغام<textarea name="message" rows="4" required></textarea></label>
+        <button class="btn btn-wa" type="submit"><Icon name="whatsapp" size={18} /> میرے پیغام کے ساتھ واٹس ایپ کھولیں</button>
+        <p class="hint" role="status" aria-live="polite" data-status></p>
+      </form>
+    </div>
+  </div></section>
+  <script>import '../../scripts/contact.ts';</script>
+</UrBase>

@@ -1,0 +1,153 @@
+---
+import { Picture } from 'astro:assets';
+import UrBase from '../../layouts/UrBase.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { CATEGORIES, publishedProducts, productsIn, catT } from '../../data/products';
+import { HOME_FAQ_UR } from '../../data/faq';
+import { SITE, waLink } from '../../data/site';
+import hero from '../../assets/products/hand-wash-colour-range.jpg';
+import heroDish from '../../assets/products/dish-wash-lemon.jpg';
+
+const featured = publishedProducts().filter((p) => p.featured);
+const faqSchema = { '@type': 'FAQPage', mainEntity: HOME_FAQ_UR.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const catClass: Record<string, string> = { 'hand-wash': 'cat-hw', 'dish-wash': 'cat-dw', 'toilet-cleaner': 'cat-tc' };
+const tag = 'H for Hand, S for Secure';
+---
+<UrBase
+  title="HS Hygiene | کراچی، پاکستان میں صفائی اور حفظانِ صحت کی مصنوعات"
+  description="HS Hygiene کراچی، پاکستان میں روزمرہ گھریلو صفائی کے لیے ہینڈ واش اور ڈش واش لیکوئڈ فراہم کرتا ہے۔ پروڈکٹس دیکھیں، قیمت پوچھیں اور واٹس ایپ پر آرڈر کریں۔ تھوک انکوائری کا خیرمقدم ہے۔"
+  path="/ur/"
+  schema={[faqSchema]}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><bdi dir="ltr" lang="en">{tag}</bdi></span>
+        <h1>صاف ستھرا گھر،<br /><span class="accent">ہر دن تازگی۔</span></h1>
+        <p class="lead">HS Hygiene کی گھریلو دیکھ بھال اور روزمرہ صفائی کی ضروری مصنوعات کی رینج دریافت کریں۔</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/ur/shop/">پروڈکٹس دیکھیں <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-wa" href={waLink('السلام علیکم HS Hygiene، میں آرڈر کی انکوائری کرنا چاہتا/چاہتی ہوں۔')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> واٹس ایپ پر آرڈر کریں</a>
+        </div>
+        <ul class="hero-tags" aria-label="پروڈکٹ کیٹیگریز"><li>ہینڈ واش</li><li>ڈش واش</li><li>ٹوائلٹ کلینر · جلد</li></ul>
+      </div>
+      <div class="stage">
+        <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span>
+        <div class="tilt" data-tilt="9">
+          <div class="back"></div>
+          <div class="glass main">
+            <Picture src={hero} alt="نیلے، نارنجی، شفاف، جامنی اور گلابی رنگ کی HS Hand Wash پمپ بوتلیں" widths={[480, 760, 1020]} sizes="(min-width: 880px) 520px, 92vw" formats={['avif']} fallbackFormat="webp" loading="eager" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="glass second">
+            <Picture src={heroDish} alt="HS Dish Wash لیمن ڈش واش لیکوئڈ کی بوتل" widths={[240, 420]} sizes="200px" formats={['avif']} fallbackFormat="webp" loading="eager" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="currentColor" d="M0 36c120 22 240 26 360 8s240-40 360-34 240 38 360 42 240-18 360-34v46H0Z"/></svg></div>
+  </section>
+
+  <div class="container strip" aria-label="ہم سے آرڈر کیوں کریں">
+    <div class="reveal"><Icon name="chat" size={22} /><span><strong>واٹس ایپ پر آرڈر</strong>سادہ انکوائری، براہِ راست جواب</span></div>
+    <div class="reveal"><Icon name="store" size={22} /><span><strong>ریٹیل اور بلک</strong>گھروں اور کاروباروں کے لیے</span></div>
+    <div class="reveal"><Icon name="refund" size={22} /><span><strong>ریفنڈ پالیسی</strong>خراب یا ناپسندیدہ؟ طریقہ پڑھیں</span></div>
+    <div class="reveal"><Icon name="drop" size={22} /><span><strong>روزمرہ گھریلو دیکھ بھال</strong>ہینڈ واش اور ڈش واش</span></div>
+  </div>
+
+  <section class="section alt" aria-labelledby="cats">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">کیٹیگری کے مطابق خریداری</span><h2 id="cats">وہ چیز تلاش کریں جو آپ کے گھر کو چاہیے</h2><p class="lead">کوئی کیٹیگری منتخب کریں، پھر اپنا ویریئنٹ چنیں اور واٹس ایپ پر ہمیں انکوائری بھیجیں۔</p></div>
+      <div class="grid g3">
+        {CATEGORIES.map((c0) => {
+          const c = catT(c0, 'ur');
+          const live = productsIn(c0.slug).length > 0;
+          return live ? (
+            <a class={`cat-card ${catClass[c0.slug]} reveal`} href={`/ur/shop/${c0.slug}/`} data-tilt="6">
+              <Icon name="drop" size={90} class="drop" />
+              <h3>{c.name}</h3><p>{c.blurb}</p><span class="go">{c.name} دیکھیں <Icon name="arrow" size={16} /></span>
+            </a>
+          ) : (
+            <a class={`cat-card ${catClass[c0.slug]} reveal`} href={waLink(`السلام علیکم HS Hygiene، براہِ کرم بتائیں کہ ${c.name} کب دستیاب ہوگا۔`)} target="_blank" rel="noopener noreferrer">
+              <span class="soon">جلد آ رہا ہے</span>
+              <h3>{c.name}</h3><p>{c.blurb}</p><span class="go">واٹس ایپ پر پوچھیں <Icon name="arrow" size={16} /></span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="feat">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">نمایاں پروڈکٹس</span><h2 id="feat">HS Hygiene کی دستیاب مصنوعات</h2><p class="lead">قیمت پوچھنے پر بتائی جاتی ہے، تاکہ آپ کو اپنی مطلوبہ مقدار کی موجودہ قیمت ہی ملے۔</p></div>
+      <div class="grid shop-grid">{featured.map((p) => <ProductCard product={p} lang="ur" />)}</div>
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/ur/shop/">تمام پروڈکٹس دیکھیں</a></p>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="brand">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">برانڈ کے بارے میں</span>
+        <h2 id="brand">روزمرہ زندگی کے لیے صفائی کو آسان بنانا</h2>
+        <p class="quote">“<bdi dir="ltr" lang="en">{tag}</bdi>”</p>
+        <p>HS Hygiene گھریلو دیکھ بھال کی روزمرہ ضروری اشیا ایک ہی نام کے تحت پیش کرتا ہے، جس کا آغاز ہینڈ واش اور ڈش واش لیکوئڈ سے ہوا ہے۔ مقصد سادہ ہے: پروڈکٹ کی واضح معلومات، آسان آرڈر اور کراچی کے گھرانوں اور کاروباروں کے لیے دوستانہ سپورٹ۔</p>
+        <p><a class="btn btn-ghost" href="/ur/about/">HS Hygiene کے بارے میں مزید</a></p>
+      </div>
+      <div class="grid g2">
+        <div class="why reveal"><div class="ic"><Icon name="chat" /></div><h3>براہِ راست واٹس ایپ سپورٹ</h3><p>سوالات، آرڈر اور ریفنڈ کی درخواستوں کے لیے ایک ہی نمبر۔</p></div>
+        <div class="why reveal"><div class="ic"><Icon name="check" /></div><h3>پروڈکٹ کی سچی تفصیل</h3><p>ہم صرف وہی معلومات شائع کرتے ہیں جو تصدیق شدہ ہوں۔</p></div>
+        <div class="why reveal"><div class="ic"><Icon name="refund" /></div><h3>کسٹمر دوست ریفنڈ</h3><p>ناپسندیدگی اور خراب پروڈکٹ کے معاملات کے لیے واضح اصول۔</p></div>
+        <div class="why reveal"><div class="ic"><Icon name="box" /></div><h3>ریٹیل اور بلک</h3><p>گھر کے لیے ایک بوتل، کاروبار کے لیے بڑی مقدار۔</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why">
+    <div class="container">
+      <div class="sec-head center"><span class="eyebrow">HS Hygiene ہی کیوں</span><h2 id="why">آرڈر کرنا آسان۔ بھروسا کرنا آسان۔</h2></div>
+      <div class="grid g3">
+        <div class="why reveal"><div class="ic"><Icon name="whatsapp" /></div><h3>آرڈر کا سادہ طریقہ</h3><p>پروڈکٹس اپنے بیگ میں شامل کریں اور فہرست واٹس ایپ پر ہمیں بھیج دیں۔ کوئی چیز حتمی ہونے سے پہلے ہم قیمت، دستیابی اور ڈیلیوری آپ سے کنفرم کرتے ہیں۔</p></div>
+        <div class="why reveal"><div class="ic"><Icon name="drop" /></div><h3>اصلی پروڈکٹ تصاویر</h3><p>اس ویب سائٹ کی تصاویر HS Hygiene کے اصل پیک دکھاتی ہیں، تاکہ آپ کو معلوم ہو کہ کیا ملے گا۔</p></div>
+        <div class="why reveal"><div class="ic"><Icon name="leaf" /></div><h3>بڑھتی ہوئی رینج</h3><p>ہینڈ واش اور ڈش واش ابھی دستیاب ہیں، اور گھریلو دیکھ بھال کی مزید پروڈکٹس منصوبے میں ہیں۔</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="refund">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">ریفنڈ پالیسی کی جھلکیاں</span><h2 id="refund">اگر کچھ ٹھیک نہ ہو تو ہمیں بتائیں</h2></div>
+      <div class="grid g2">
+        <div class="refund-card reveal"><div class="big">70%</div><h3>مطمئن نہیں ہیں؟</h3><p>ڈیلیوری کے بعد آپ ریفنڈ کی درخواست کر سکتے ہیں، بشرطیکہ اصل مواد کا 30% سے زیادہ استعمال نہ ہوا ہو، یعنی کم از کم 70% باقی ہو۔</p></div>
+        <div class="refund-card reveal"><div class="big"><Icon name="chat" size={40} /></div><h3>پہنچتے وقت خراب یا لیک ہو؟</h3><p>فوراً واٹس ایپ پر <bdi dir="ltr">{SITE.phoneDisplay}</bdi> پر رابطہ کریں اور پروڈکٹ اور اس کی پیکنگ کی واضح تصاویر بھیجیں۔</p></div>
+      </div>
+      <p style="margin-top:24px"><a href="/ur/refund-policy/">مکمل ریفنڈ اور واپسی کی پالیسی پڑھیں</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="wh">
+    <div class="container">
+      <div class="band reveal">
+        <div><span class="eyebrow" style="color:#bfe9f8">ہول سیل اور بلک انکوائری</span><h2 id="wh">کسی دکان، دفتر یا کاروبار کو سپلائی چاہیے؟</h2><p>ہمیں اپنی مطلوبہ پروڈکٹس اور مقدار بتائیں، ہم واٹس ایپ پر دستیاب آپشنز کے ساتھ جواب دیں گے۔</p></div>
+        <a class="btn btn-light" href="/ur/wholesale/">بلک انکوائری <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="faq">
+    <div class="container">
+      <div class="sec-head center"><span class="eyebrow">عمومی سوالات</span><h2 id="faq">اکثر پوچھے جانے والے سوالات</h2></div>
+      <div class="faq">{HOME_FAQ_UR.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="wa">
+    <div class="container">
+      <div class="band green reveal">
+        <div><h2 id="wa">سوال ہے؟ ہمیں واٹس ایپ پر پیغام کریں</h2><p>پروڈکٹس، ویریئنٹس، قیمت، بلک مقدار یا ریفنڈ کی درخواست کے بارے میں پوچھیں: <bdi dir="ltr">{SITE.phoneDisplay}</bdi>۔</p></div>
+        <div class="stack"><a class="btn btn-light" href={waLink('السلام علیکم HS Hygiene، مجھے ایک سوال پوچھنا ہے۔')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> واٹس ایپ پر بات کریں</a><a class="btn btn-ghost" style="background:transparent;color:#fff;border-color:#fff" href={`tel:${SITE.phoneIntl}`}><Icon name="phone" size={18} /> کال کریں <bdi dir="ltr">{SITE.phoneDisplay}</bdi></a></div>
+      </div>
+    </div>
+  </section>
+</UrBase>

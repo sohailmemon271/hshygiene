@@ -10,11 +10,14 @@ if (root) {
   const variantEls = () => Array.from(root.querySelectorAll<HTMLInputElement>('input[name=variant]'));
   const chosen = () => (variantEls().find((v) => v.type === 'hidden' || v.checked) ?? variantEls()[0]);
   const label = () => { const el = chosen(); return multi ? (el.closest('label')?.textContent || '').trim() : ''; };
+  const UR = document.documentElement.lang.startsWith('ur');
   const qty = () => Math.max(1, Math.min(999, parseInt(qtyEl.value, 10) || 1));
 
   const refresh = () => {
     const l = label();
-    const text = `Hello HS Hygiene, I would like to order:\n${name}${l ? ` - ${l}` : ''} x ${qty()}\n${url}\nPlease share the price and availability.`;
+    const text = UR
+      ? `السلام علیکم HS Hygiene، میں آرڈر کرنا چاہتا/چاہتی ہوں:\n${name}${l ? ` - ${l}` : ''} x ${qty()}\n${url}\nبراہِ کرم قیمت اور دستیابی بتائیں۔`
+      : `Hello HS Hygiene, I would like to order:\n${name}${l ? ` - ${l}` : ''} x ${qty()}\n${url}\nPlease share the price and availability.`;
     wa.href = `https://wa.me/923212116197?text=${encodeURIComponent(text)}`;
   };
   root.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) => b.addEventListener('click', () => { qtyEl.value = String(Math.max(1, qty() + Number(b.dataset.q))); refresh(); }));
@@ -24,7 +27,7 @@ if (root) {
   root.querySelector('[data-add]')!.addEventListener('click', () => {
     (window as any).hsBag?.add(id, chosen().value, qty());
     const l = label();
-    added.textContent = `Added ${qty()} × ${name}${l ? ` (${l})` : ''} to your bag.`;
+    added.textContent = UR ? `${qty()} × ${root.dataset.nameUr || name}${l ? ` (${l})` : ''} آپ کے بیگ میں شامل ہو گیا۔` : `Added ${qty()} × ${name}${l ? ` (${l})` : ''} to your bag.`;
   });
 
   const slides = root.querySelectorAll<HTMLElement>('[data-slide]');

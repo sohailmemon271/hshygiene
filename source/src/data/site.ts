@@ -18,17 +18,18 @@ export const waLink = (text?: string) =>
 
 export const abs = (path: string) => new URL(path, SITE.url).toString();
 
+// `key` selects the Urdu label in src/i18n/ui.ts; `href` is the English path (Urdu adds /ur).
 export const NAV = [
-  { href: '/', label: 'Home' },
-  { href: '/shop/', label: 'Shop' },
-  { href: '/wholesale/', label: 'Wholesale' },
-  { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
+  { key: 'home', href: '/', label: 'Home' },
+  { key: 'shop', href: '/shop/', label: 'Shop' },
+  { key: 'wholesale', href: '/wholesale/', label: 'Wholesale' },
+  { key: 'about', href: '/about/', label: 'About' },
+  { key: 'contact', href: '/contact/', label: 'Contact' },
 ];
 
 export const POLICIES = [
-  { href: '/refund-policy/', label: 'Refund & Return Policy' },
-  { href: '/shipping-policy/', label: 'Shipping & Delivery' },
-  { href: '/privacy-policy/', label: 'Privacy Policy' },
-  { href: '/terms-and-conditions/', label: 'Terms & Conditions' },
+  { key: 'refund', href: '/refund-policy/', label: 'Refund & Return Policy' },
+  { key: 'shipping', href: '/shipping-policy/', label: 'Shipping & Delivery' },
+  { key: 'privacy', href: '/privacy-policy/', label: 'Privacy Policy' },
+  { key: 'terms', href: '/terms-and-conditions/', label: 'Terms & Conditions' },
 ];

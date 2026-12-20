@@ -1,7 +1,8 @@
 // Lightweight product bag. Stored in localStorage only; nothing is sent anywhere
 // until the visitor presses the WhatsApp button.
 type Line = { pid: string; vid: string; qty: number };
-type Cat = { id: string; name: string; url: string; thumb: string; variants: { id: string; label: string }[] };
+type Cat = { id: string; name: string; url: string; thumb: string; variants: { id: string; label: string }[]; en?: string; variantsEn?: { id: string; label: string }[] };
+const UR = document.documentElement.lang.startsWith('ur');
 
 const KEY = 'hs-bag-v1';
 const WA = '923212116197';
@@ -37,9 +38,22 @@ function message(lines: Line[]): string {
   const note = (document.querySelector<HTMLTextAreaElement>('[data-f-note]')?.value || '').trim();
   const rows = lines.map((l, i) => {
     const p = byId(l.pid)!;
-    const v = p.variants.find((x) => x.id === l.vid);
-    return `${i + 1}. ${p.name}${v && p.variants.length > 1 ? ` - ${v.label}` : ''} x ${l.qty}\n   ${SITE}${p.url}`;
+    // Product and variant names go to WhatsApp in English (as printed on the packs), even from Urdu pages.
+    const pname = p.en ?? p.name;
+    const v = (p.variantsEn ?? p.variants).find((x) => x.id === l.vid);
+    return `${i + 1}. ${pname}${v && p.variants.length > 1 ? ` - ${v.label}` : ''} x ${l.qty}\n   ${SITE}${p.url}`;
   });
+  if (UR) return [
+    'السلام علیکم HS Hygiene،',
+    'میں درج ذیل پروڈکٹس کے بارے میں معلوم کرنا چاہتا/چاہتی ہوں:',
+    '',
+    ...rows,
+    '',
+    ...(name ? [`نام: ${name}`] : []),
+    ...(area ? [`ڈیلیوری ایریا: ${area}`] : []),
+    ...(note ? [`نوٹ: ${note}`] : []),
+    'براہِ کرم قیمت، دستیابی اور ڈیلیوری کی تفصیل بتائیں۔',
+  ].join('\n');
   return [
     'Assalam o Alaikum HS Hygiene,',
     'I would like to enquire about the following products:',
@@ -64,10 +78,11 @@ function render() {
     const v = p.variants.find((x) => x.id === l.vid);
     const li = document.createElement('li');
     li.className = 'bag-item';
-    li.innerHTML = `<img alt="" width="64" height="64"><div><h3></h3><p class="v"></p><div class="ctl"><div class="qty"><button type="button" data-d="-1" aria-label="Decrease quantity">−</button><input type="number" min="1" max="999" inputmode="numeric" aria-label="Quantity"><button type="button" data-d="1" aria-label="Increase quantity">+</button></div><button type="button" class="link-btn" data-rm>Remove</button></div></div>`;
+    li.innerHTML = `<img alt="" width="64" height="64"><div><h3></h3><p class="v"></p><div class="ctl"><div class="qty"><button type="button" data-d="-1" aria-label="${UR ? 'مقدار کم کریں' : 'Decrease quantity'}">−</button><input type="number" min="1" max="999" inputmode="numeric" aria-label="${UR ? 'مقدار' : 'Quantity'}"><button type="button" data-d="1" aria-label="${UR ? 'مقدار بڑھائیں' : 'Increase quantity'}">+</button></div><button type="button" class="link-btn" data-rm>${UR ? 'ہٹائیں' : 'Remove'}</button></div></div>`;
     (li.querySelector('img') as HTMLImageElement).src = p.thumb;
     li.querySelector('h3')!.textContent = p.name;
-    li.querySelector('.v')!.textContent = v && p.variants.length > 1 ? `Variant: ${v.label}` : '';
+    li.querySelector('.v')!.textContent = v && p.variants.length > 1 ? `${UR ? 'ویریئنٹ' : 'Variant'}: ${v.label}` : '';
+    (li.querySelector('.qty') as HTMLElement).setAttribute('dir', 'ltr');
     const input = li.querySelector('input') as HTMLInputElement;
     input.value = String(l.qty);
     const set = (q: number) => { const all = load(); if (q < 1) all.splice(idx, 1); else all[idx].qty = Math.min(999, q); save(all); render(); };

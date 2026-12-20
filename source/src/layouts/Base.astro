@@ -5,52 +5,72 @@ import { Image, getImage } from 'astro:assets';
 import logo from '../assets/brand/hs-logo.png';
 import Icon from '../components/Icon.astro';
 import { SITE, NAV, POLICIES, waLink, abs } from '../data/site';
-import { publishedProducts, categoryOf } from '../data/products';
+import { publishedProducts, categoryOf, catT, prodT } from '../data/products';
+import { UI, localePath, stripLocale, type Lang } from '../i18n/ui';
 
 interface Crumb { name: string; path: string }
 interface Props {
   title: string;
   description: string;
+  /** This page's own path, e.g. '/shop/' (English) or '/ur/shop/' (Urdu). */
   path: string;
   breadcrumbs?: Crumb[];
   image?: string;
   ogType?: 'website' | 'product' | 'article';
   schema?: Record<string, unknown>[];
   noindex?: boolean;
+  lang?: Lang;
 }
-const { title, description, path, breadcrumbs, image = '/og-image.jpg', ogType = 'website', schema = [], noindex = false } = Astro.props;
+const { title, description, path, breadcrumbs, image = '/og-image.jpg', ogType = 'website', schema = [], noindex = false, lang = 'en' } = Astro.props;
+const ur = lang === 'ur';
+const t = UI[lang];
 const canonical = abs(path);
 const ogImage = abs(image);
 
+// Language alternates: every indexable page exists in English (/) and Urdu (/ur/).
+const basePath = stripLocale(path);
+const enHref = noindex ? '/' : basePath;
+const urHref = noindex ? '/ur/' : localePath(basePath, 'ur');
+
 // Client-side catalogue for the bag (names, links, variants, small thumbnails only).
 const catalog = await Promise.all(
-  publishedProducts().map(async (p) => {
-    const t = await getImage({ src: p.images[0].src, width: 120, format: 'webp' });
-    return { id: p.slug, name: p.name, url: `/products/${p.slug}/`, thumb: t.src, variants: p.variants.map((v) => ({ id: v.id, label: v.label })) };
+  publishedProducts().map(async (p0) => {
+    const p = prodT(p0, lang);
+    const th = await getImage({ src: p.images[0].src, width: 120, format: 'webp' });
+    return {
+      id: p.slug, name: p.name, url: localePath(`/products/${p.slug}/`, lang), thumb: th.src,
+      variants: p.variants.map((v) => ({ id: v.id, label: v.label })),
+      // WhatsApp messages always carry the English product/variant names (what the packs say).
+      ...(ur ? { en: p0.name, variantsEn: p0.variants.map((v) => ({ id: v.id, label: v.label })) } : {}),
+    };
   })
 );
 const logoImg = await getImage({ src: logo, width: 360, format: 'png' });
+const prodCat = (slug: string) => catT(categoryOf(slug as any), lang).name;
 
 const graph: Record<string, unknown>[] = [
   { '@type': 'Organization', '@id': abs('/#organization'), name: SITE.name, url: SITE.url, logo: abs(logoImg.src),
     contactPoint: [{ '@type': 'ContactPoint', telephone: SITE.phoneIntl, contactType: 'customer service', availableLanguage: ['English', 'Urdu'] }] },
-  { '@type': 'WebSite', '@id': abs('/#website'), url: SITE.url, name: SITE.name, inLanguage: 'en-PK', publisher: { '@id': abs('/#organization') } },
-  { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, isPartOf: { '@id': abs('/#website') }, inLanguage: 'en-PK' },
+  { '@type': 'WebSite', '@id': abs('/#website'), url: SITE.url, name: SITE.name, inLanguage: ['en-PK', 'ur-PK'], publisher: { '@id': abs('/#organization') } },
+  { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, isPartOf: { '@id': abs('/#website') }, inLanguage: t.htmlLang },
 ];
 if (breadcrumbs?.length) {
-  graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })) });
+  graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ name: t.crumbHome, path: localePath('/', lang) }, ...breadcrumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })) });
 }
 graph.push(...schema);
 const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---
 <!doctype html>
-<html lang="en-PK">
+<html lang={t.htmlLang} dir={t.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="alternate" hreflang="en-PK" href={abs(enHref)} />}
+    {!noindex && <link rel="alternate" hreflang="ur-PK" href={abs(urHref)} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={abs(enHref)} />}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#087C24" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -62,34 +82,49 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content="en_PK" />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:locale:alternate" content={t.ogLocaleAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>document.documentElement.classList.add('js');try{if(localStorage.getItem('hs-langbar')==='x')document.documentElement.classList.add('no-langbar')}catch(e){}</script>
     <script type="application/ld+json" set:html={jsonld} />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="announce"><p>Order inquiries on WhatsApp: <a href={waLink()} target="_blank" rel="noopener noreferrer">{SITE.phoneDisplay}</a> · Prices shared on request</p></div>
+    <a class="skip" href="#main">{t.skip}</a>
+    {!ur && (
+      <div class="langbar" data-langbar>
+        <a class="langbar-link" href={urHref} hreflang="ur-PK"><span class="langbar-ur" lang="ur" dir="rtl">اس ویب سائٹ کو اردو میں پڑھنے کے لیے یہاں کلک کریں</span><span class="langbar-en" lang="en" dir="ltr">Read this website in Urdu</span></a>
+        <button class="langbar-x" type="button" data-langbar-close aria-label={t.langbarClose}>×</button>
+      </div>
+    )}
+    <div class="announce"><p>{t.announceBefore}<a href={waLink()} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{SITE.phoneDisplay}</bdi></a>{t.announceAfter}</p></div>
     <header class="site-header">
       <div class="container bar">
-        <a class="brand" href="/" aria-label="HS Hygiene home"><Image src={logo} alt="HS Hygiene logo" width={64} height={34} loading="eager" /><span class="brand-text"><strong>HS Hygiene</strong><small>{SITE.tagline}</small></span></a>
-        <nav id="nav" class="nav" aria-label="Main">
-          {NAV.map((n) => <a href={n.href} aria-current={Astro.url.pathname === n.href ? 'page' : undefined}>{n.label}</a>)}
+        <a class="brand" href={localePath('/', lang)} aria-label={t.brandAria}><Image src={logo} alt={t.logoAlt} width={64} height={34} loading="eager" /><span class="brand-text"><strong>HS Hygiene</strong><small>{SITE.tagline}</small></span></a>
+        <nav id="nav" class="nav" aria-label={t.navAria}>
+          {NAV.map((n) => <a href={localePath(n.href, lang)} aria-current={Astro.url.pathname === localePath(n.href, lang) ? 'page' : undefined}>{t.nav[n.key]}</a>)}
         </nav>
         <div class="bar-actions">
-          <button class="icon-btn" type="button" data-open-bag aria-label="Open your bag"><Icon name="bag" size={22} /><span class="count" data-bag-count hidden>0</span></button>
-          <button class="icon-btn menu-btn" type="button" data-menu aria-expanded="false" aria-controls="nav" aria-label="Open menu"><Icon name="menu" size={24} /></button>
+          <div class="lang-switch" role="group" aria-label={t.langLabel}>
+            {ur
+              ? <a href={enHref} hreflang="en-PK" lang="en" dir="ltr">English</a>
+              : <span aria-current="true" lang="en" dir="ltr">English</span>}
+            {ur
+              ? <span aria-current="true" lang="ur" dir="rtl">اردو</span>
+              : <a href={urHref} hreflang="ur-PK" lang="ur" dir="rtl">اردو</a>}
+          </div>
+          <button class="icon-btn" type="button" data-open-bag aria-label={t.openBag}><Icon name="bag" size={22} /><span class="count" data-bag-count hidden>0</span></button>
+          <button class="icon-btn menu-btn" type="button" data-menu aria-expanded="false" aria-controls="nav" aria-label={t.openMenu} data-label-open={t.openMenu} data-label-close={t.closeMenu}><Icon name="menu" size={24} /></button>
         </div>
       </div>
     </header>
 
     {breadcrumbs?.length && (
-      <nav class="crumbs container" aria-label="Breadcrumb">
+      <nav class="crumbs container" aria-label={t.crumbsAria}>
         <ol>
-          <li><a href="/">Home</a></li>
+          <li><a href={localePath('/', lang)}>{t.crumbHome}</a></li>
           {breadcrumbs.map((c, i) => <li>{i === breadcrumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}
         </ol>
       </nav>
@@ -101,48 +136,48 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
       <div class="container foot-grid">
         <div>
           <Image src={logo} alt="HS Hygiene" width={72} height={38} loading="lazy" class="foot-logo" />
-          <p class="foot-blurb">Everyday home care and hygiene essentials from HS Hygiene, Karachi, Pakistan. {SITE.tagline}.</p>
-          <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> Chat on WhatsApp</a>
+          <p class="foot-blurb">{t.footBlurb} {ur ? <><bdi dir="ltr" lang="en">{SITE.tagline}</bdi>۔</> : <>{SITE.tagline}.</>}</p>
+          <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> {t.chatWa}</a>
         </div>
-        <div><h2 class="foot-h">Shop</h2><ul>
-          <li><a href="/shop/">All products</a></li>
-          {['hand-wash', 'dish-wash'].map((c) => <li><a href={`/shop/${c}/`}>{categoryOf(c as any).name}</a></li>)}
-          <li><a href="/wholesale/">Wholesale &amp; bulk</a></li>
+        <div><h2 class="foot-h">{t.footShop}</h2><ul>
+          <li><a href={localePath('/shop/', lang)}>{t.footAll}</a></li>
+          {['hand-wash', 'dish-wash'].map((c) => <li><a href={localePath(`/shop/${c}/`, lang)}>{prodCat(c)}</a></li>)}
+          <li><a href={localePath('/wholesale/', lang)}>{t.footWholesale}</a></li>
         </ul></div>
-        <div><h2 class="foot-h">Company</h2><ul>
-          <li><a href="/about/">About us</a></li><li><a href="/contact/">Contact us</a></li>
+        <div><h2 class="foot-h">{t.footCompany}</h2><ul>
+          <li><a href={localePath('/about/', lang)}>{t.footAbout}</a></li><li><a href={localePath('/contact/', lang)}>{t.footContactUs}</a></li>
         </ul></div>
-        <div><h2 class="foot-h">Policies</h2><ul>{POLICIES.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul></div>
-        <div><h2 class="foot-h">Contact</h2><ul>
-          <li><a href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp {SITE.phoneDisplay}</a></li>
-          <li><a href={`tel:${SITE.phoneIntl}`}>Call {SITE.phoneDisplay}</a></li>
+        <div><h2 class="foot-h">{t.footPolicies}</h2><ul>{POLICIES.map((p) => <li><a href={localePath(p.href, lang)}>{t.policies[p.key]}</a></li>)}</ul></div>
+        <div><h2 class="foot-h">{t.footContact}</h2><ul>
+          <li><a href={waLink()} target="_blank" rel="noopener noreferrer">{t.footWa} <bdi dir="ltr">{SITE.phoneDisplay}</bdi></a></li>
+          <li><a href={`tel:${SITE.phoneIntl}`}>{t.footCall} <bdi dir="ltr">{SITE.phoneDisplay}</bdi></a></li>
         </ul></div>
       </div>
       <div class="container foot-bottom">
-        <p>© {new Date().getFullYear()} HS Hygiene. All rights reserved.</p>
-        <p>Product images are supplied promotional images; actual packaging may vary.</p>
-        <p class="foot-credit">Web design by <a href="https://www.danishts.com" target="_blank" rel="noopener">Danishts</a></p>
+        <p>© {new Date().getFullYear()} HS Hygiene. {t.rights}</p>
+        <p>{t.imageNote}</p>
+        <p class="foot-credit">{t.credit}<a href="https://www.danishts.com" target="_blank" rel="noopener">Danishts</a></p>
       </div>
     </footer>
 
-    <a class="fab" href={waLink('Hello HS Hygiene, I have a question.')} target="_blank" rel="noopener noreferrer" aria-label="Chat with HS Hygiene on WhatsApp"><Icon name="whatsapp" size={26} /><span>WhatsApp</span></a>
+    <a class="fab" href={waLink(t.fabMsg)} target="_blank" rel="noopener noreferrer" aria-label={t.fabAria}><Icon name="whatsapp" size={26} /><span>WhatsApp</span></a>
 
     <dialog id="bag" class="drawer" aria-labelledby="bag-title">
-      <div class="drawer-head"><h2 id="bag-title">Your bag</h2><button class="icon-btn" type="button" data-close-bag aria-label="Close bag"><Icon name="close" size={22} /></button></div>
+      <div class="drawer-head"><h2 id="bag-title">{t.bagTitle}</h2><button class="icon-btn" type="button" data-close-bag aria-label={t.bagClose}><Icon name="close" size={22} /></button></div>
       <div class="drawer-body">
-        <p class="bag-empty" data-bag-empty>Your bag is empty. <a href="/shop/">Browse products</a> and add what you need.</p>
+        <p class="bag-empty" data-bag-empty>{t.bagEmptyA}<a href={localePath('/shop/', lang)}>{t.bagBrowse}</a>{t.bagEmptyB}</p>
         <ul class="bag-list" data-bag-list></ul>
         <div class="bag-form" data-bag-form hidden>
-          <p class="hint">Optional details for your inquiry:</p>
-          <label>Your name<input type="text" data-f-name autocomplete="name" /></label>
-          <label>Delivery area<input type="text" data-f-area autocomplete="address-level2" placeholder="e.g. area in Karachi" /></label>
-          <label>Notes<textarea rows="2" data-f-note></textarea></label>
+          <p class="hint">{t.bagHint}</p>
+          <label>{t.bagName}<input type="text" data-f-name autocomplete="name" /></label>
+          <label>{t.bagArea}<input type="text" data-f-area autocomplete="address-level2" placeholder={t.bagAreaPh} /></label>
+          <label>{t.bagNotes}<textarea rows="2" data-f-note></textarea></label>
         </div>
       </div>
       <div class="drawer-foot" data-bag-foot hidden>
-        <a class="btn btn-wa btn-block" data-bag-send href="#" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> Send inquiry on WhatsApp</a>
-        <p class="hint">This opens WhatsApp with your list ready to send. It is an inquiry, not a confirmed order: HS Hygiene confirms prices, availability and delivery with you on WhatsApp.</p>
-        <button class="link-btn" type="button" data-bag-clear>Clear bag</button>
+        <a class="btn btn-wa btn-block" data-bag-send href="#" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> {t.bagSend}</a>
+        <p class="hint">{t.bagFoot}</p>
+        <button class="link-btn" type="button" data-bag-clear>{t.bagClear}</button>
       </div>
     </dialog>
 

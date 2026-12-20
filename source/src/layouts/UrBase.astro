@@ -1,0 +1,10 @@
+---
+// Urdu page shell: the normal layout in Urdu/RTL mode plus the Urdu-only stylesheet and font.
+// Base is imported first so urdu.css is emitted after global.css.
+import Base from './Base.astro';
+import '@fontsource/noto-nastaliq-urdu/arabic-400.css';
+import '@fontsource/noto-nastaliq-urdu/arabic-700.css';
+import '../styles/urdu.css';
+const props = Astro.props;
+---
+<Base {...props} lang="ur"><slot /></Base>

@@ -1,0 +1,32 @@
+/* Urdu (RTL) overrides. Loaded only on /ur/ pages, after global.css. */
+html[dir=rtl] body{font-family:var(--font-ur);line-height:2.05}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{line-height:1.75;letter-spacing:0}
+html[dir=rtl] h1{font-size:clamp(1.9rem,4.6vw,3.2rem)}
+html[dir=rtl] .page-hero h1{font-size:clamp(1.7rem,3.8vw,2.6rem)}
+html[dir=rtl] .eyebrow,html[dir=rtl] .p-cat,html[dir=rtl] .foot-h{letter-spacing:0;text-transform:none;font-size:.95rem}
+html[dir=rtl] .btn,html[dir=rtl] .chip,html[dir=rtl] .nav a{line-height:1.9}
+html[dir=rtl] .btn{padding-block:6px}
+html[dir=rtl] .lead{font-size:1.08rem}
+html[dir=rtl] .brand-text strong,html[dir=rtl] .brand-text small{font-family:var(--font)}
+html[dir=rtl] .brand-text small{font-style:normal}
+html[dir=rtl] input,html[dir=rtl] select,html[dir=rtl] textarea,html[dir=rtl] button{font-family:var(--font-ur)}
+html[dir=rtl] .quote{border-left:0;border-right:4px solid var(--green);padding:6px 18px 6px 0;font-style:normal;line-height:1.9}
+html[dir=rtl] .callout{border-left:0;border-right:4px solid var(--green)}
+html[dir=rtl] .crumbs li+li::before{content:'‹';margin-right:0;margin-left:6px}
+html[dir=rtl] .nav{margin-left:0;margin-inline-start:auto}
+@media(max-width:880px){html[dir=rtl] .bar-actions{margin-left:0;margin-inline-start:auto}}
+html[dir=rtl] .count{right:auto;left:0}
+html[dir=rtl] .search .icon{left:auto;right:14px}
+html[dir=rtl] .search input{padding:10px 44px 10px 16px}
+html[dir=rtl] .icon[data-i=arrow]{transform:scaleX(-1)}
+html[dir=rtl] table.specs th,html[dir=rtl] table.specs td{text-align:right}
+html[dir=rtl] table.specs th{padding-right:0;padding-left:16px}
+html[dir=rtl] .fab{right:auto;left:16px;padding:0 16px 0 20px}
+html[dir=rtl] .drawer{margin:0 auto 0 0;box-shadow:20px 0 50px -20px rgba(9,43,96,.5)}
+html[dir=rtl] .drawer[open]{animation-name:slide-rtl}
+@keyframes slide-rtl{from{transform:translateX(-40px);opacity:0}}
+html[dir=rtl] .prose ul,html[dir=rtl] .prose ol,html[dir=rtl] main ol,html[dir=rtl] main ul:not([class]){padding-inline-start:1.4em;padding-inline-end:0}
+html[dir=rtl] .qty,html[dir=rtl] .hint{font-family:var(--font)}
+html[dir=rtl] .hint{font-family:var(--font-ur)}
+html[dir=rtl] .tilt{transform:none}
+html[dir=rtl] .foot-blurb{max-width:42ch}

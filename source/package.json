@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/noto-nastaliq-urdu": "^5.3.1",
     "astro": "^5.0.0"
   }
 }

@@ -1,0 +1,33 @@
+---
+import UrBase from '../../../layouts/UrBase.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { liveCategories, productsIn, CATEGORIES, catT } from '../../../data/products';
+import { waLink } from '../../../data/site';
+export function getStaticPaths() {
+  return liveCategories().map((c) => ({ params: { category: c.slug }, props: { cat0: c } }));
+}
+const { cat0 } = Astro.props;
+const cat = catT(cat0, 'ur');
+const products = productsIn(cat0.slug);
+const other = CATEGORIES.filter((c) => c.slug !== cat0.slug && !c.comingSoon);
+const faq = [
+  { q: `HS Hygiene سے ${cat.name} کا آرڈر کیسے کروں؟`, a: 'کوئی پروڈکٹ کھولیں، اپنا ویریئنٹ اور مقدار منتخب کریں، پھر اسے بیگ میں شامل کریں یا واٹس ایپ کا بٹن دبائیں۔ قیمت، دستیابی اور ڈیلیوری ہم واٹس ایپ پر آپ سے کنفرم کرتے ہیں۔' },
+  { q: 'کیا میں تھوک میں خرید سکتا/سکتی ہوں؟', a: 'جی ہاں۔ ریٹیل اور کاروباری سپلائی کی انکوائری کا خیرمقدم ہے۔ اپنی مطلوبہ مقدار ہمیں واٹس ایپ پر بھیجیں۔' },
+];
+const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<UrBase title={cat.seoTitle} description={cat.seoDescription} path={`/ur/shop/${cat0.slug}/`} breadcrumbs={[{ name: 'شاپ', path: '/ur/shop/' }, { name: cat.name, path: `/ur/shop/${cat0.slug}/` }]} schema={[faqSchema]}>
+  <section class="page-hero"><div class="container"><span class="eyebrow">{cat.name}</span><h1>{cat.h1}</h1><p class="lead">{cat.intro}</p></div></section>
+  <section class="section" style="padding-top:28px">
+    <div class="container">
+      <div class="grid shop-grid">{products.map((p) => <ProductCard product={p} lang="ur" />)}</div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <div class="sec-head"><h2>{cat.name} کا آرڈر</h2></div>
+      <div class="faq" style="margin:0">{faq.map((f) => <details open><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      <p style="margin-top:24px">یہ بھی دیکھیں: {other.map((c) => <><a href={`/ur/shop/${c.slug}/`}>{catT(c, 'ur').name}</a>{' · '}</>)}<a href="/ur/wholesale/">ہول سیل اور بلک</a> · <a href={waLink('السلام علیکم HS Hygiene، مجھے ایک سوال پوچھنا ہے۔')} target="_blank" rel="noopener noreferrer">واٹس ایپ پر پوچھیں</a></p>
+    </div>
+  </section>
+</UrBase>
