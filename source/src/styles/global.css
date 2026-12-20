@@ -248,16 +248,16 @@ table.specs th{width:38%;color:var(--navy);font-weight:800;padding-right:16px}
 
 /* Urdu popup (English pages): slides up from the bottom. English | اردو switch lives in the header (every page). */
 .langpop{display:none}
-.js .langpop{display:block;position:fixed;z-index:60;left:50%;bottom:16px;width:min(440px,100% - 24px);transform:translateX(-50%);background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:16px 20px 14px;box-shadow:0 24px 50px -16px rgba(9,43,96,.65);animation:langpop-in .55s cubic-bezier(.2,.8,.2,1) 1.2s backwards}
+.js .langpop{display:block;position:fixed;z-index:60;left:50%;bottom:16px;width:min(440px,100% - 24px);transform:translateX(-50%);background:linear-gradient(180deg,#fff,#eaf6fb);color:var(--navy);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:22px;padding:14px 20px 14px;box-shadow:0 24px 50px -14px rgba(9,43,96,.45);animation:langpop-in .55s cubic-bezier(.2,.8,.2,1) 1.2s backwards}
 @keyframes langpop-in{from{transform:translate(-50%,140%);opacity:0}}
 .no-langbar .langpop{display:none!important}
 .langpop-q{margin:0;font-family:var(--font-ur);font-size:1.15rem;font-weight:700;line-height:2}
-.langpop-en{margin:0 0 10px;font-size:.8rem;color:#bcd0ea;text-align:right}
+.langpop-en{margin:0 0 10px;font-size:.8rem;color:var(--muted);text-align:right}
 .langpop-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.langpop-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 26px;border-radius:14px;background:#f6a623;color:#1b1500;font-family:var(--font-ur);font-weight:800;font-size:1.05rem;line-height:1.9;text-decoration:none}
-.langpop-btn:hover{background:#ffb83d;color:#1b1500}
-.langpop-x{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
-.langpop-x:hover{background:rgba(255,255,255,.14)}
+.langpop-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 26px;border-radius:999px;background:var(--green);color:#fff;font-family:var(--font-ur);font-weight:800;font-size:1.05rem;line-height:1.9;text-decoration:none;transition:background .2s,transform .2s}
+.langpop-btn:hover{background:var(--green-d);color:#fff;transform:translateY(-2px)}
+.langpop-x{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--navy);font-size:1.7rem;line-height:1;cursor:pointer}
+.langpop-x:hover{background:rgba(9,43,96,.1)}
 html[data-pop=true]:not(.no-langbar) .fab{bottom:178px}
 .lang-switch{display:inline-flex;align-items:stretch;border:2px solid var(--navy);border-radius:999px;overflow:hidden;font-size:.8rem;font-weight:800;margin-inline-end:4px}
 .lang-switch a,.lang-switch span{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 11px;text-decoration:none;color:var(--navy);background:#fff;line-height:1.2}
@@ -265,6 +265,7 @@ html[data-pop=true]:not(.no-langbar) .fab{bottom:178px}
 .lang-switch a:hover{background:var(--off);color:var(--navy)}
 .lang-switch [aria-current=true]{background:var(--navy);color:#fff}
 .brand-text strong{white-space:nowrap}
+.brand,.brand-text{min-width:0}.bar-actions{flex:none}
 @media(max-width:480px){.lang-switch a,.lang-switch span{padding:0 8px}.bar{gap:6px}.brand{gap:6px}.brand img{width:46px}.brand-text strong{font-size:1rem}.bar-actions{gap:2px}.icon-btn{width:40px}}
 
 /* floating whatsapp */
@@ -307,3 +308,6 @@ html[data-pop=true]:not(.no-langbar) .fab{bottom:178px}
 .foot-logo{object-fit:contain}
 .p-media{position:relative;overflow:hidden}
 .p-media picture,.p-media img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+
+@media(max-width:390px){.brand img{width:40px}.brand-text strong{font-size:.92rem}.lang-switch{margin-inline-end:0}.lang-switch a,.lang-switch span{padding:0 7px;font-size:.74rem}.lang-switch [lang=ur]{font-size:.85rem}.icon-btn{width:36px}.bar{gap:4px}}
+@media(max-width:340px){.brand img{width:32px}.brand-text strong{font-size:.8rem}.lang-switch a,.lang-switch span{padding:0 5px}.icon-btn{width:32px}}
