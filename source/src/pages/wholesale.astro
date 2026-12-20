@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, waLink } from '../data/site';
+const msg = 'Hello HS Hygiene, I would like a wholesale / bulk quote.\nBusiness name:\nProducts needed:\nQuantity:\nDelivery area:';
+---
+<Base title="Wholesale Cleaning Products in Karachi | Bulk Hand Wash & Dish Wash – HS Hygiene" description="Bulk and wholesale inquiries for HS Hygiene hand wash and dishwashing liquid in Karachi. Tell us your products and quantities on WhatsApp for available options." path="/wholesale/" breadcrumbs={[{ name: 'Wholesale', path: '/wholesale/' }]}>
+  <section class="page-hero"><div class="container"><span class="eyebrow">Wholesale &amp; bulk</span><h1>Cleaning products supplier inquiries, Karachi</h1><p class="lead">Shops, offices, institutions and resellers can ask about bulk quantities of HS Hand Wash and HS Dish Wash.</p></div></section>
+  <section class="section" style="padding-top:28px"><div class="container split">
+    <div>
+      <h2>How a bulk inquiry works</h2>
+      <ol>
+        <li>Send us your business name, the products and the quantity you need.</li>
+        <li>Tell us your delivery area.</li>
+        <li>We reply on WhatsApp with the available options, prices and delivery details.</li>
+      </ol>
+      <p>Pack sizes, minimum order quantities and bulk pricing are confirmed by HS Hygiene when you ask. We do not publish unconfirmed figures.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> Request bulk quote</a>
+        <a class="btn btn-ghost" href="/contact/?type=wholesale">Use the inquiry form</a>
+      </div>
+    </div>
+    <div class="grid" style="gap:16px">
+      <a class="why" href="/shop/hand-wash/" style="text-decoration:none"><h3>Hand Wash</h3><p>Pump bottles in blue, orange, transparent, purple and pink.</p></a>
+      <a class="why" href="/shop/dish-wash/" style="text-decoration:none"><h3>Dish Wash</h3><p>Lemon dishwashing liquid, 500 ml pack shown.</p></a>
+      <p class="note">Need something else? <a href={waLink('Hello HS Hygiene, can you supply other products?')} target="_blank" rel="noopener noreferrer">Ask on WhatsApp ({SITE.phoneDisplay})</a>.</p>
+    </div>
+  </div></section>
+</Base>

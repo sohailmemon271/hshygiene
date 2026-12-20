@@ -1,0 +1,24 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { SITE, waLink } from '../data/site';
+---
+<Policy title="Shipping and Delivery Policy | HS Hygiene" description="How HS Hygiene confirms delivery areas, delivery charges and timing for each order inquiry placed through WhatsApp." path="/shipping-policy/" h1="Shipping and Delivery Policy">
+  <p>HS Hygiene takes order inquiries through the website and WhatsApp. Delivery details depend on your location and your order, so we confirm them with you directly.</p>
+
+  <h2>1. Delivery areas</h2>
+  <p>Whether we can deliver to your address is confirmed on WhatsApp when you send your inquiry. Please share your delivery area so we can reply accurately.</p>
+
+  <h2>2. Delivery charges</h2>
+  <p>Any delivery charge is told to you on WhatsApp before you confirm your order. Charges are not shown on the website.</p>
+
+  <h2>3. Delivery time</h2>
+  <p>We will tell you the expected delivery time when we confirm your order. Times are estimates and can be affected by factors outside our control.</p>
+
+  <h2>4. Order confirmation</h2>
+  <p>Sending an inquiry through the website does not create a confirmed order. Your order is confirmed only when HS Hygiene confirms the products, quantities, price and delivery details with you on WhatsApp.</p>
+
+  <h2>5. Checking your delivery</h2>
+  <p>Please check your products when they arrive. If anything is broken, damaged or leaking, follow the steps in our <a href="/refund-policy/">Refund and Return Policy</a> and send photos on WhatsApp straight away.</p>
+
+  <div class="callout"><strong>Questions about delivery?</strong> <a href={waLink('Hello HS Hygiene, I have a question about delivery.')} target="_blank" rel="noopener noreferrer">Ask on WhatsApp ({SITE.phoneDisplay})</a>.</div>
+</Policy>

@@ -1,0 +1,42 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { SITE, waLink } from '../data/site';
+---
+<Policy title="Privacy Policy | HS Hygiene" description="How the HS Hygiene website handles information: no accounts, no analytics, a locally stored product bag, and WhatsApp used for order inquiries." path="/privacy-policy/" h1="Privacy Policy">
+  <p>This policy describes how the HS Hygiene website (hshygiene.com) handles information, based on how the site actually works today.</p>
+
+  <h2>1. What this website collects</h2>
+  <p>The website has no accounts, no checkout and no payment collection. It does not run advertising or analytics tools and it does not set tracking cookies. The website does not send what you type in its forms to us or to any server of ours.</p>
+
+  <h2>2. Your product bag (local storage)</h2>
+  <p>When you add products to your bag, your selection (product, variant, quantity) is saved in your own browser using local storage, so it is still there if you come back. It stays on your device. You can remove items, use “Clear bag”, or clear your browser's site data at any time.</p>
+
+  <h2>3. Order and contact inquiries through WhatsApp</h2>
+  <p>The WhatsApp buttons, the bag and the contact form prepare a message for you. Nothing is sent until you choose to send it inside WhatsApp. The details you include (such as your name, phone number, delivery area, notes, product list or refund details and photos) reach HS Hygiene through WhatsApp, which is a service provided by Meta and is governed by WhatsApp's own terms and privacy policy.</p>
+
+  <h2>4. How we use inquiry information</h2>
+  <p>We use the information you send us only to reply to you, to prepare and confirm your order or inquiry, to handle refund requests and to provide customer support. We do not sell your information.</p>
+
+  <h2>5. Third-party services</h2>
+  <ul>
+    <li><strong>WhatsApp (Meta):</strong> used when you choose to contact us.</li>
+    <li><strong>Website hosting:</strong> the site is served by its hosting provider, which may keep standard technical server logs (such as IP address and pages requested) under its own privacy terms.</li>
+    <li>Fonts and images are served from this website itself.</li>
+  </ul>
+  <p>If we add analytics or other services in future, we will update this policy first.</p>
+
+  <h2>6. Cookies</h2>
+  <p>This website does not set cookies of its own. Local storage is used only for your bag, as described above.</p>
+
+  <h2>7. Your choices</h2>
+  <p>You can ask us on WhatsApp to stop messaging you or to delete the inquiry details we hold about you, and we will respond to reasonable requests. You can also delete your WhatsApp chat on your own device.</p>
+
+  <h2>8. Children</h2>
+  <p>This website is intended for adults making household purchases and is not directed at children.</p>
+
+  <h2>9. Changes</h2>
+  <p>We may update this policy when the website changes. The date at the top shows the latest update.</p>
+
+  <h2>10. Contact</h2>
+  <p>Questions about privacy: <a href={waLink('Hello HS Hygiene, I have a privacy question.')} target="_blank" rel="noopener noreferrer">WhatsApp {SITE.phoneDisplay}</a>.</p>
+</Policy>

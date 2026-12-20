@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { publishedProducts } from '../data/products';
+import { SITE, waLink } from '../data/site';
+const products = publishedProducts();
+---
+<Base title="Contact HS Hygiene | WhatsApp & Phone, Karachi" description="Contact HS Hygiene on WhatsApp 0321 2116197 for product inquiries, prices, wholesale quantities or refund assistance. Use the form to prepare your WhatsApp message." path="/contact/" breadcrumbs={[{ name: 'Contact us', path: '/contact/' }]}
+  schema={[{ '@type': 'ContactPage', url: 'https://hshygiene.com/contact/', name: 'Contact HS Hygiene' }]}>
+  <section class="page-hero"><div class="container"><span class="eyebrow">Contact us</span><h1>We are one message away</h1><p class="lead">The quickest way to reach HS Hygiene is WhatsApp on {SITE.phoneDisplay}.</p></div></section>
+  <section class="section" style="padding-top:28px"><div class="container contact-grid">
+    <div class="stack">
+      <div class="panel"><h2 style="font-size:1.4rem">Reach us directly</h2>
+        <div class="stack">
+          <a class="btn btn-wa" href={waLink('Hello HS Hygiene, I have a question.')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> WhatsApp {SITE.phoneDisplay}</a>
+          <a class="btn btn-ghost" href={`tel:${SITE.phoneIntl}`}><Icon name="phone" size={18} /> Call {SITE.phoneDisplay}</a>
+        </div>
+        <p class="hint" style="margin-top:14px">International format: {SITE.phoneIntl}</p>
+      </div>
+      <div class="panel"><h2 style="font-size:1.2rem">Need a refund?</h2><p>Choose “Refund assistance” in the form, or read the <a href="/refund-policy/">Refund and Return Policy</a>. For damaged items, send photos of the product and packaging on WhatsApp straight away.</p></div>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:1.4rem">Send a message</h2>
+      <p class="hint" style="margin-bottom:16px">This form prepares a WhatsApp message. Nothing is sent until you press send inside WhatsApp.</p>
+      <form class="form" data-contact novalidate>
+        <label>What is this about?
+          <select name="type"><option value="general">General inquiry</option><option value="product">Product inquiry</option><option value="wholesale">Wholesale / bulk inquiry</option><option value="refund">Refund assistance</option></select>
+        </label>
+        <div class="row">
+          <label>Your name<input name="name" type="text" required autocomplete="name" /></label>
+          <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" /></label>
+        </div>
+        <label data-for="wholesale">Business name<input name="business" type="text" /></label>
+        <label data-for="product wholesale refund" hidden>Product
+          <input name="product" type="text" list="plist" placeholder="e.g. HS Hand Wash" />
+          <datalist id="plist">{products.map((p) => <option value={p.name} />)}</datalist>
+        </label>
+        <div class="row" data-for="wholesale" hidden>
+          <label>Quantity needed<input name="quantity" type="text" /></label>
+          <label>Delivery area<input name="area" type="text" /></label>
+        </div>
+        <div class="row" data-for="refund" hidden>
+          <label>Order reference (if any)<input name="order" type="text" /></label>
+          <label>Reason for request<input name="reason" type="text" required /></label>
+        </div>
+        <label>Message<textarea name="message" rows="4" required></textarea></label>
+        <button class="btn btn-wa" type="submit"><Icon name="whatsapp" size={18} /> Open WhatsApp with my message</button>
+        <p class="hint" role="status" aria-live="polite" data-status></p>
+      </form>
+    </div>
+  </div></section>
+  <script>import '../scripts/contact.ts';</script>
+</Base>

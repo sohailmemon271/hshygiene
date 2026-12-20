@@ -1,0 +1,41 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { SITE, waLink } from '../data/site';
+---
+<Policy title="Refund and Return Policy | HS Hygiene" description="HS Hygiene refund policy: refund requests for dissatisfaction (no more than 30% used) and for damaged, broken or leaking products. How to contact us on WhatsApp." path="/refund-policy/" h1="Refund and Return Policy">
+  <p>We want you to be happy with your HS Hygiene purchase. This page explains when you can ask for a refund and how to do it.</p>
+
+  <h2>1. If you are dissatisfied with a product</h2>
+  <p>You may request a refund after delivery if you are not satisfied with the product, provided that:</p>
+  <ul>
+    <li>no more than <strong>30%</strong> of the original contents have been used, and</li>
+    <li>at least <strong>70%</strong> of the original contents remain in the container.</li>
+  </ul>
+  <p>Products used beyond the 30% limit, including half-used bottles, are not eligible for this voluntary dissatisfaction refund.</p>
+
+  <h2>2. Damaged, broken or leaking products</h2>
+  <p>If your product arrives broken, damaged or leaking, you may request a refund. Please:</p>
+  <ul>
+    <li>contact HS Hygiene as soon as you receive the delivery;</li>
+    <li>send clear photos of the product <em>and</em> its packaging on WhatsApp at <a href={waLink('Hello HS Hygiene, my product arrived damaged.')} target="_blank" rel="noopener noreferrer">{SITE.phoneLocal}</a>.</li>
+  </ul>
+  <p>We review the photos and the details you give us, may ask for more information, and then tell you the outcome on WhatsApp.</p>
+
+  <h2>3. How to request a refund</h2>
+  <p>Message us on WhatsApp ({SITE.phoneLocal}) or use the <a href="/contact/?type=refund">refund assistance form</a>, which prepares a WhatsApp message for you. Please include:</p>
+  <ul>
+    <li>your name;</li>
+    <li>your order reference, if you have one;</li>
+    <li>the product name;</li>
+    <li>the reason for your request;</li>
+    <li>photographs, where applicable (always for damaged or leaking items).</li>
+  </ul>
+
+  <h2>4. Refund method, timing and returns</h2>
+  <p>The refund method, how long it takes, and whether and how the product needs to be returned are confirmed with you on WhatsApp when your request is approved. We do not set any other charge for making a request.</p>
+
+  <h2>5. Your legal rights</h2>
+  <p>This policy is in addition to, and does not limit, any rights you have under applicable Pakistani consumer protection law, including your rights if a product is defective, not as described or not of satisfactory quality.</p>
+
+  <div class="callout"><strong>Need help?</strong> <a href={waLink('Hello HS Hygiene, I need help with a refund.')} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> or call <a href={`tel:${SITE.phoneIntl}`}>{SITE.phoneDisplay}</a>.</div>
+</Policy>

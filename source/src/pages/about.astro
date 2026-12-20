@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, waLink } from '../data/site';
+---
+<Base title="About HS Hygiene | Home Care & Hygiene Products, Karachi" description="Learn about HS Hygiene: everyday hand wash and dishwashing liquid for homes and businesses in Karachi, Pakistan, with simple WhatsApp ordering and a customer-friendly refund policy." path="/about/" breadcrumbs={[{ name: 'About us', path: '/about/' }]}
+  schema={[{ '@type': 'AboutPage', url: 'https://hshygiene.com/about/', name: 'About HS Hygiene' }]}>
+  <section class="page-hero"><div class="container"><span class="eyebrow">About us</span><h1>Everyday hygiene, made simple</h1><p class="lead">{SITE.tagline}. That idea sits behind every HS Hygiene product.</p></div></section>
+  <section class="section" style="padding-top:28px"><div class="container prose" style="padding-bottom:0">
+    <h2>What HS Hygiene offers</h2>
+    <p>HS Hygiene is a cleaning and hygiene products brand focused on everyday home care in Karachi, Pakistan. Our range currently includes liquid hand wash in five colour variants and lemon dishwashing liquid, with more products planned.</p>
+    <h2>Our focus</h2>
+    <p>We concentrate on the products people use every day: washing hands, washing dishes and keeping bathrooms fresh. We share clear information about what each product is, and we only publish details we have confirmed.</p>
+    <h2>Product categories</h2>
+    <ul>
+      <li><a href="/shop/hand-wash/">Hand Wash</a>: pump-bottle liquid hand wash in blue, orange, transparent, purple and pink.</li>
+      <li><a href="/shop/dish-wash/">Dish Wash</a>: lemon dishwashing liquid for everyday kitchen use.</li>
+      <li>Toilet Cleaner: coming soon.</li>
+    </ul>
+    <h2>The customer experience we aim for</h2>
+    <p>Ordering should be easy and conversations should be direct. Browse the range, build your bag and send your inquiry on WhatsApp; we reply with prices, availability and delivery details so you know exactly what you are agreeing to.</p>
+    <h2>Commitment to customer satisfaction</h2>
+    <p>If a product arrives damaged, or you are not happy with it, our <a href="/refund-policy/">Refund and Return Policy</a> explains how to ask for a refund and what we need from you.</p>
+    <h2>Retail and business supply</h2>
+    <p>We welcome single-bottle orders from households and larger inquiries from shops, offices and other businesses. See <a href="/wholesale/">wholesale and bulk inquiries</a>.</p>
+    <div class="callout"><strong>Talk to us.</strong> <a href={waLink('Hello HS Hygiene, I would like to know more about your products.')} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> or call <a href={`tel:${SITE.phoneIntl}`}>{SITE.phoneDisplay}</a>.</div>
+  </div></section>
+</Base>

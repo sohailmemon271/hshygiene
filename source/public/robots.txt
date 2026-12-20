@@ -1,0 +1,37 @@
+# HS Hygiene - robots.txt
+# Search and retrieval crawlers are welcome. Crawlers whose purpose is training AI models
+# are NOT opted in by default (owner can change this - see docs/SEO_STRATEGY.md).
+
+User-agent: *
+Allow: /
+Disallow: /source/
+
+# AI search / retrieval / user-triggered fetchers: allowed
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+
+# AI model-training crawlers: not permitted by default
+User-agent: GPTBot
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: Applebot-Extended
+Disallow: /
+User-agent: CCBot
+Disallow: /
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://hshygiene.com/sitemap.xml

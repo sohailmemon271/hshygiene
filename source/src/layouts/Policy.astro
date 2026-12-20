@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+import { SITE, POLICIES } from '../data/site';
+interface Props { title: string; description: string; path: string; h1: string }
+const { title, description, path, h1 } = Astro.props;
+---
+<Base title={title} description={description} path={path} breadcrumbs={[{ name: h1, path }]}>
+  <section class="page-hero"><div class="container"><span class="eyebrow">Policies</span><h1>{h1}</h1><p class="note">Last updated: {SITE.lastUpdated}</p></div></section>
+  <div class="container"><article class="prose">
+    {SITE.policyReviewPending && <p class="notice"><strong>Pending final review.</strong> This policy is a working draft awaiting final confirmation by HS Hygiene. Details marked “confirmed on WhatsApp” are agreed with you directly before an order is final.</p>}
+    <slot />
+    <hr style="border:0;border-top:1px solid var(--line);margin:36px 0 18px" />
+    <p class="note">Other policies: {POLICIES.filter((p) => p.href !== path).map((p, i) => <><a href={p.href}>{p.label}</a>{i < 2 ? ' · ' : ''}</>)}</p>
+  </article></div>
+</Base>

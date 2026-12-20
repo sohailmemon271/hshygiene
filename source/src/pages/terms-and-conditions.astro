@@ -1,0 +1,47 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { SITE, waLink } from '../data/site';
+---
+<Policy title="Terms and Conditions | HS Hygiene" description="Terms and Conditions for using the HS Hygiene website and placing order inquiries: product information, pricing, order confirmation, delivery and refunds." path="/terms-and-conditions/" h1="Terms and Conditions">
+  <p>By using hshygiene.com you agree to these terms. If you do not agree, please do not use the website.</p>
+
+  <h2>1. Website use</h2>
+  <p>You may use this website for lawful, personal or business-inquiry purposes. Please do not misuse it, attempt to disrupt it, or copy it in a way that infringes our rights.</p>
+
+  <h2>2. Product information and images</h2>
+  <p>We try to keep product information accurate. Product photos are supplied images and actual packaging, colours, labels or sizes may vary. Details such as ingredients, directions and sizes are added only once confirmed. Where information is not shown, please ask us on WhatsApp.</p>
+
+  <h2>3. Order inquiries and order confirmation</h2>
+  <p>The bag and WhatsApp buttons let you send an <strong>order inquiry</strong>. An inquiry is not a confirmed order and does not oblige HS Hygiene to supply. An order is confirmed only when HS Hygiene confirms the products, quantities, price and delivery details with you on WhatsApp.</p>
+
+  <h2>4. Pricing and availability</h2>
+  <p>Prices are not published on the website and are given on request in PKR. Prices and availability can change and are confirmed when your order is confirmed.</p>
+
+  <h2>5. Delivery</h2>
+  <p>Delivery areas, charges and timing are confirmed for each order. See the <a href="/shipping-policy/">Shipping and Delivery Policy</a>.</p>
+
+  <h2>6. Refunds and returns</h2>
+  <p>Refund eligibility is set out in the <a href="/refund-policy/">Refund and Return Policy</a>. Nothing in these terms limits your statutory consumer rights.</p>
+
+  <h2>7. Your responsibilities</h2>
+  <ul>
+    <li>Give accurate information when you contact us.</li>
+    <li>Read and follow the instructions and warnings on the product label.</li>
+    <li>Keep household cleaning products out of reach of children.</li>
+  </ul>
+
+  <h2>8. Intellectual property</h2>
+  <p>The HS Hygiene name, logo, product images and website content belong to HS Hygiene or are used with permission. Please do not copy or reuse them without written permission. Other brand names mentioned, if any, belong to their owners.</p>
+
+  <h2>9. Our liability</h2>
+  <p>We do not exclude or limit liability that cannot be excluded or limited by law, including for defective or misdescribed products.</p>
+
+  <h2>10. Applicable law</h2>
+  <p>These terms are governed by the laws of Pakistan. Disputes are subject to the courts and consumer forums with jurisdiction in Karachi, Sindh, without affecting any right you have to use a forum that applies to you by law.</p>
+
+  <h2>11. Changes</h2>
+  <p>We may update these terms and the policies linked from them. The date at the top shows the latest update.</p>
+
+  <h2>12. Contact</h2>
+  <p>WhatsApp: <a href={waLink('Hello HS Hygiene, I have a question about your terms.')} target="_blank" rel="noopener noreferrer">{SITE.phoneDisplay}</a> · Phone: <a href={`tel:${SITE.phoneIntl}`}>{SITE.phoneDisplay}</a></p>
+</Policy>

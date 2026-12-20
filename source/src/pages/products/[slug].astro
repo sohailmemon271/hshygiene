@@ -1,0 +1,86 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { publishedProducts, categoryOf, productsIn, priceLabel } from '../../data/products';
+import { SITE, abs } from '../../data/site';
+
+export function getStaticPaths() {
+  return publishedProducts().map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const cat = categoryOf(p.category);
+const url = `/products/${p.slug}/`;
+const related = publishedProducts().filter((x) => x.slug !== p.slug).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0, 3);
+const og = await getImage({ src: p.images[0].src, width: 1200, format: 'jpg' });
+const imgUrls = await Promise.all(p.images.map(async (i) => abs((await getImage({ src: i.src, width: 1200, format: 'jpg' })).src)));
+const schema = {
+  '@type': 'Product', '@id': `${abs(url)}#product`, name: p.name, description: p.seoDescription, image: imgUrls,
+  category: cat.name, url: abs(url), brand: { '@type': 'Brand', name: SITE.name },
+  ...(p.pricePKR ? { offers: { '@type': 'Offer', priceCurrency: 'PKR', price: p.pricePKR, url: abs(url) } } : {}),
+};
+const hasVariants = p.variants.length > 1;
+---
+<Base title={p.seoTitle} description={p.seoDescription} path={url} image={og.src} ogType="product"
+  breadcrumbs={[{ name: 'Shop', path: '/shop/' }, { name: cat.name, path: `/shop/${cat.slug}/` }, { name: p.name, path: url }]} schema={[schema]}>
+  <div class="container pdp" data-product data-id={p.slug} data-name={p.name} data-url={`${SITE.url}${url}`} data-multi={String(hasVariants)}>
+    <div>
+      <div class="gallery-main">
+        {p.images.map((img, i) => (
+          <div data-slide hidden={i !== 0}>
+            <Picture src={img.src} alt={img.alt} widths={[480, 760, 1020]} sizes="(min-width: 880px) 560px, 92vw" formats={['avif']} fallbackFormat="webp" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+          </div>
+        ))}
+      </div>
+      {p.images.length > 1 && (
+        <div class="thumbs" role="group" aria-label="Product photos">
+          {p.images.map((img, i) => <button class="thumb" type="button" data-thumb={i} aria-current={i === 0 ? 'true' : 'false'} aria-label={`Show photo ${i + 1}`}><Picture src={img.src} alt="" widths={[168]} sizes="84px" formats={['webp']} fallbackFormat="webp" loading="lazy" /></button>)}
+        </div>
+      )}
+    </div>
+
+    <div>
+      <p class="p-cat"><a href={`/shop/${cat.slug}/`} style="color:inherit;text-decoration:none">{cat.name}</a></p>
+      <h1>{p.name}</h1>
+      <p class="price-big" data-price>{priceLabel(p)}</p>
+      {p.description.map((d) => <p>{d}</p>)}
+
+      {hasVariants ? (
+        <fieldset class="opts"><legend>Choose variant</legend>
+          <div class="opt-list">
+            {p.variants.map((v, i) => <label class="opt"><input type="radio" name="variant" value={v.id} checked={i === 0} /><span><i class="swatch" style={`--sw:${v.swatch}`}></i>{v.label}</span></label>)}
+          </div>
+        </fieldset>
+      ) : (
+        <input type="hidden" name="variant" value={p.variants[0].id} />
+      )}
+
+      <div class="opts"><p style="font-weight:800;color:var(--navy);margin-bottom:10px" id="qty-l">Quantity</p>
+        <div class="qty" role="group" aria-labelledby="qty-l"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="Quantity" data-qty /><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>
+      </div>
+
+      <div class="buy">
+        <button class="btn btn-primary" type="button" data-add><Icon name="bag" size={18} /> Add to bag</button>
+        <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> Order on WhatsApp</a>
+      </div>
+      <p class="added" role="status" aria-live="polite" data-added></p>
+      <p class="note">This sends an order inquiry. Your order is confirmed only when HS Hygiene confirms price, availability and delivery with you on WhatsApp.</p>
+
+      <h2 style="font-size:1.2rem;margin-top:28px">Product details</h2>
+      <table class="specs"><tbody>
+        {(p.specs ?? []).map((s) => <tr><th scope="row">{s.label}</th><td>{s.value}</td></tr>)}
+      </tbody></table>
+      {p.sizeNote && <p class="note">{p.sizeNote}</p>}
+      <p class="note">Ingredients, directions for use and safety information will be added once confirmed. Product photos are supplied images and actual packaging may vary.</p>
+    </div>
+  </div>
+
+  {related.length > 0 && (
+    <section class="section alt"><div class="container">
+      <div class="sec-head"><h2>You may also like</h2></div>
+      <div class="grid shop-grid">{related.map((r) => <ProductCard product={r} />)}</div>
+    </div></section>
+  )}
+  <script>import '../../scripts/product.ts';</script>
+</Base>

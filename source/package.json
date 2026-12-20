@@ -1,0 +1,17 @@
+{
+  "name": "hs-hygiene",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "export": "node scripts/export-pages.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "astro": "^5.0.0"
+  }
+}

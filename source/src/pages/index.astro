@@ -1,0 +1,151 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { CATEGORIES, publishedProducts, productsIn } from '../data/products';
+import { HOME_FAQ } from '../data/faq';
+import { SITE, waLink } from '../data/site';
+import hero from '../assets/products/hand-wash-colour-range.jpg';
+import heroDish from '../assets/products/dish-wash-lemon.jpg';
+
+const featured = publishedProducts().filter((p) => p.featured);
+const faqSchema = { '@type': 'FAQPage', mainEntity: HOME_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const catClass: Record<string, string> = { 'hand-wash': 'cat-hw', 'dish-wash': 'cat-dw', 'toilet-cleaner': 'cat-tc' };
+---
+<Base
+  title="HS Hygiene | Cleaning & Hygiene Products in Karachi, Pakistan"
+  description="HS Hygiene offers hand wash and dishwashing liquid for everyday home care in Karachi, Pakistan. Browse products, request prices and order on WhatsApp. Wholesale inquiries welcome."
+  path="/"
+  schema={[faqSchema]}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">{SITE.tagline}</span>
+        <h1>A Cleaner Home.<br /><span class="accent">A Fresher Everyday.</span></h1>
+        <p class="lead">Discover HS Hygiene's range of home care and everyday cleaning essentials.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/shop/">Explore Products <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-wa" href={waLink('Hello HS Hygiene, I would like to place an order inquiry.')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> Order on WhatsApp</a>
+        </div>
+        <ul class="hero-tags" aria-label="Product categories"><li>Hand Wash</li><li>Dish Wash</li><li>Toilet Cleaner · soon</li></ul>
+      </div>
+      <div class="stage">
+        <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span>
+        <div class="tilt" data-tilt="9">
+          <div class="back"></div>
+          <div class="glass main">
+            <Picture src={hero} alt="HS Hand Wash pump bottles in blue, orange, transparent, purple and pink" widths={[480, 760, 1020]} sizes="(min-width: 880px) 520px, 92vw" formats={['avif']} fallbackFormat="webp" loading="eager" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="glass second">
+            <Picture src={heroDish} alt="HS Dish Wash lemon dishwashing liquid bottle" widths={[240, 420]} sizes="200px" formats={['avif']} fallbackFormat="webp" loading="eager" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="currentColor" d="M0 36c120 22 240 26 360 8s240-40 360-34 240 38 360 42 240-18 360-34v46H0Z"/></svg></div>
+  </section>
+
+  <div class="container strip" aria-label="Why order with us">
+    <div class="reveal"><Icon name="chat" size={22} /><span><strong>Order on WhatsApp</strong>Simple inquiry, direct reply</span></div>
+    <div class="reveal"><Icon name="store" size={22} /><span><strong>Retail &amp; bulk</strong>Households and businesses</span></div>
+    <div class="reveal"><Icon name="refund" size={22} /><span><strong>Refund policy</strong>Damaged or dissatisfied? Read how</span></div>
+    <div class="reveal"><Icon name="drop" size={22} /><span><strong>Everyday home care</strong>Hand wash and dish wash</span></div>
+  </div>
+
+  <section class="section alt" aria-labelledby="cats">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Shop by category</span><h2 id="cats">Find what your home needs</h2><p class="lead">Start with a category, then pick your variant and send us your inquiry on WhatsApp.</p></div>
+      <div class="grid g3">
+        {CATEGORIES.map((c) => {
+          const live = productsIn(c.slug).length > 0;
+          return live ? (
+            <a class={`cat-card ${catClass[c.slug]} reveal`} href={`/shop/${c.slug}/`} data-tilt="6">
+              <Icon name="drop" size={90} class="drop" />
+              <h3>{c.name}</h3><p>{c.blurb}</p><span class="go">Shop {c.name} <Icon name="arrow" size={16} /></span>
+            </a>
+          ) : (
+            <a class={`cat-card ${catClass[c.slug]} reveal`} href={waLink(`Hello HS Hygiene, please tell me when ${c.name} will be available.`)} target="_blank" rel="noopener noreferrer">
+              <span class="soon">Coming soon</span>
+              <h3>{c.name}</h3><p>{c.blurb}</p><span class="go">Ask on WhatsApp <Icon name="arrow" size={16} /></span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="feat">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Featured products</span><h2 id="feat">Available from HS Hygiene</h2><p class="lead">Prices are shared on request, so you always get the current figure for the quantity you need.</p></div>
+      <div class="grid shop-grid">{featured.map((p) => <ProductCard product={p} />)}</div>
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/shop/">View all products</a></p>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="brand">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">About the brand</span>
+        <h2 id="brand">Hygiene made simple for everyday life</h2>
+        <p class="quote">“{SITE.tagline}.”</p>
+        <p>HS Hygiene brings together everyday home care essentials under one name, starting with hand wash and dishwashing liquid. The aim is straightforward: clear product information, easy ordering and friendly support for households and businesses in Karachi.</p>
+        <p><a class="btn btn-ghost" href="/about/">More about HS Hygiene</a></p>
+      </div>
+      <div class="grid g2">
+        <div class="why reveal"><div class="ic"><Icon name="chat" /></div><h3>Direct WhatsApp support</h3><p>One number for questions, orders and refund requests.</p></div>
+        <div class="why reveal"><div class="ic"><Icon name="check" /></div><h3>Honest product details</h3><p>We only publish information we have confirmed.</p></div>
+        <div class="why reveal"><div class="ic"><Icon name="refund" /></div><h3>Customer-friendly refunds</h3><p>Clear rules for dissatisfied and damaged-product cases.</p></div>
+        <div class="why reveal"><div class="ic"><Icon name="box" /></div><h3>Retail and bulk</h3><p>Single bottles for home, larger quantities for business.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why">
+    <div class="container">
+      <div class="sec-head center"><span class="eyebrow">Why choose HS Hygiene</span><h2 id="why">Easy to order. Easy to trust.</h2></div>
+      <div class="grid g3">
+        <div class="why reveal"><div class="ic"><Icon name="whatsapp" /></div><h3>Order the simple way</h3><p>Add products to your bag, then send the list to us on WhatsApp. We confirm price, availability and delivery with you before anything is final.</p></div>
+        <div class="why reveal"><div class="ic"><Icon name="drop" /></div><h3>Real product photos</h3><p>The pictures on this site show the actual HS Hygiene packs, so you know what to expect.</p></div>
+        <div class="why reveal"><div class="ic"><Icon name="leaf" /></div><h3>A growing range</h3><p>Hand wash and dish wash are available now, with more home care products planned.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="refund">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Refund policy highlights</span><h2 id="refund">If it is not right, tell us</h2></div>
+      <div class="grid g2">
+        <div class="refund-card reveal"><div class="big">70%</div><h3>Not satisfied?</h3><p>You may request a refund after delivery if no more than 30% of the contents have been used, so at least 70% remains.</p></div>
+        <div class="refund-card reveal"><div class="big"><Icon name="chat" size={40} /></div><h3>Damaged or leaking on arrival?</h3><p>Contact us right away on WhatsApp {SITE.phoneDisplay} with clear photos of the product and its packaging.</p></div>
+      </div>
+      <p style="margin-top:24px"><a href="/refund-policy/">Read the full Refund and Return Policy</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="wh">
+    <div class="container">
+      <div class="band reveal">
+        <div><span class="eyebrow" style="color:#bfe9f8">Wholesale &amp; bulk inquiries</span><h2 id="wh">Supplying a shop, office or business?</h2><p>Tell us the products and quantities you need and we will respond on WhatsApp with the available options.</p></div>
+        <a class="btn btn-light" href="/wholesale/">Bulk inquiry <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="faq">
+    <div class="container">
+      <div class="sec-head center"><span class="eyebrow">FAQ</span><h2 id="faq">Frequently asked questions</h2></div>
+      <div class="faq">{HOME_FAQ.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="wa">
+    <div class="container">
+      <div class="band green reveal">
+        <div><h2 id="wa">Questions? Message us on WhatsApp</h2><p>Ask about products, variants, prices, bulk quantities or a refund request: {SITE.phoneDisplay}.</p></div>
+        <div class="stack"><a class="btn btn-light" href={waLink('Hello HS Hygiene, I have a question.')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> Chat on WhatsApp</a><a class="btn btn-ghost" style="background:transparent;color:#fff;border-color:#fff" href={`tel:${SITE.phoneIntl}`}><Icon name="phone" size={18} /> Call {SITE.phoneDisplay}</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
