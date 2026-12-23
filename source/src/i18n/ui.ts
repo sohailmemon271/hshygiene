@@ -69,8 +69,10 @@ const en = {
   variantsAria: 'Available variants',
   viewDetails: 'View details',
   priceWa: 'Price on WhatsApp',
+  orderWa: 'Order on WhatsApp',
   requestPrice: 'Request price on WhatsApp',
   cardMsg: (name: string) => `Hello HS Hygiene, I would like the price and availability of ${name}.`,
+  cardOrderMsg: (name: string) => `Hello HS Hygiene, I would like to order ${name}.`,
   count: (n: number) => `${n} product${n === 1 ? '' : 's'}`,
 };
 
@@ -136,8 +138,10 @@ const ur: Dict = {
   variantsAria: 'دستیاب ویریئنٹس',
   viewDetails: 'تفصیل دیکھیں',
   priceWa: 'واٹس ایپ پر قیمت',
+  orderWa: 'واٹس ایپ پر آرڈر کریں',
   requestPrice: 'قیمت واٹس ایپ پر پوچھیں',
   cardMsg: (name: string) => `السلام علیکم HS Hygiene، مجھے ${name} کی قیمت اور دستیابی معلوم کرنی ہے۔`,
+  cardOrderMsg: (name: string) => `السلام علیکم HS Hygiene، میں ${name} آرڈر کرنا چاہتا/چاہتی ہوں۔`,
   count: (n: number) => (n === 1 ? '1 پروڈکٹ' : `${n} پروڈکٹس`),
 };
 

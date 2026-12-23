@@ -11,7 +11,8 @@ const t = UI[lang];
 const p = prodT(p0, lang);
 const cat = catT(categoryOf(p0.category), lang);
 const url = localePath(`/products/${p0.slug}/`, lang);
-const wa = waLink(`${t.cardMsg(p0.name)}\n${SITE.url}${url}`);
+const priced = Boolean(p0.pricePKR);
+const wa = waLink(`${(priced ? t.cardOrderMsg : t.cardMsg)(p0.name)}\n${SITE.url}${url}`);
 // Search matches both languages so "hand wash" and "ہینڈ واش" both find the product.
 const search = [p.name, p0.name, cat.name, categoryOf(p0.category).name, p.summary, ...p.variants.map((v) => v.label), ...p0.variants.map((v) => v.label)].join(' ').toLowerCase();
 ---
@@ -31,7 +32,7 @@ const search = [p.name, p0.name, cat.name, categoryOf(p0.category).name, p.summa
     <p class="p-price">{priceLabel(p, lang)}</p>
     <div class="p-actions">
       <a class="btn btn-ghost" href={url}>{t.viewDetails}</a>
-      <a class="btn btn-wa" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> {t.priceWa}</a>
+      <a class="btn btn-wa" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> {priced ? t.orderWa : t.priceWa}</a>
     </div>
   </div>
 </article>

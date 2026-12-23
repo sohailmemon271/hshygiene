@@ -4,8 +4,8 @@ Items the website deliberately does **not** state because they were not confirme
 
 | # | Item | Current site behaviour | What is needed |
 |---|------|------------------------|----------------|
-| 1 | Product prices | "Request price on WhatsApp" everywhere; no Offer data in structured data | PKR prices per product/size. Add `pricePKR` in `src/data/products.ts` |
-| 2 | Product sizes | Dish Wash shows "500 ml (as shown on pack image)". Hand Wash: "Ask on WhatsApp" | Confirm sizes. Note: dish wash pack image reads "Net **Wt.** 500ml" for a liquid; normally "Net Vol." — confirm with the label |
+| 1 | Product prices | **HS Hand Wash: Rs. 320 per 500 ml bottle (owner-confirmed 22 Dec 2026, applied to all 5 colours).** Dish Wash and others: "Request price on WhatsApp"; no Offer data until `pricePKR` is set | PKR price for HS Dish Wash. Add `pricePKR` in `src/data/products.ts` |
+| 2 | Product sizes | Hand Wash: 500 ml (owner-confirmed 22 Dec 2026). Dish Wash shows "500 ml (as shown on pack image)" | Confirm sizes. Note: dish wash pack image reads "Net **Wt.** 500ml" for a liquid; normally "Net Vol." — confirm with the label |
 | 3 | Fragrance names / ingredients / directions / warnings | Not shown; page says they will be added once confirmed | Written product information |
 | 4 | **Toilet cleaner images show Harpic branding** (Reckitt). | Product exists in data as `published: false`. Category shown as "Coming soon". Images are NOT in the public repo | Own-brand packaging images, or written authorization from the brand owner |
 | 5 | Packaging text claims | The supplied images carry on-pack/graphic text such as "Protection", "Tough on Grease, Gentle on Hands", "Germ Protection", "Kills 99.9% Germs". The website copy does **not** repeat these. The graphics' badge areas were cropped out of the images | Test evidence/lab report for any germ-kill, antibacterial, dermatological ("gentle on hands") or performance claim before using it. Consider whether on-pack claims themselves need substantiation |

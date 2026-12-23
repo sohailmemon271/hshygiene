@@ -142,7 +142,7 @@ export const PRODUCTS: Product[] = [
     description: [
       'HS Hand Wash is a liquid hand wash supplied in a pump-dispenser bottle carrying the HS logo.',
       'It is available in five colour variants: Blue, Orange, Transparent, Purple and Pink.',
-      'Ask us on WhatsApp for current pack sizes, fragrance details and prices.',
+      'Each bottle is 500 ml and costs Rs. 320. Ask us on WhatsApp for fragrance details, availability and bulk quantities.',
     ],
     variants: [
       { id: 'blue', label: 'Blue', swatch: '#1f5fe0' },
@@ -155,17 +155,19 @@ export const PRODUCTS: Product[] = [
       { src: hwRange, alt: 'HS Hand Wash pump bottles in blue, orange, transparent, purple and pink' },
       { src: hwBlueOrange, alt: 'HS Hand Wash pump bottles in blue and orange' },
     ],
+    size: '500 ml',
+    pricePKR: 320,
     featured: true,
     published: true,
     seoTitle: 'HS Hand Wash – Liquid Hand Wash in Karachi | HS Hygiene',
     seoDescription:
-      'HS Hand Wash liquid hand wash in blue, orange, transparent, purple and pink pump bottles. Request price and order on WhatsApp in Karachi, Pakistan.',
+      'HS Hand Wash 500 ml liquid hand wash in blue, orange, transparent, purple and pink pump bottles. Rs. 320. Order on WhatsApp in Karachi, Pakistan.',
     specs: [
       { label: 'Category', value: 'Liquid hand wash' },
       { label: 'Container', value: 'Pump-dispenser bottle' },
       { label: 'Colour variants', value: 'Blue, Orange, Transparent, Purple, Pink' },
-      { label: 'Pack size', value: 'Ask on WhatsApp' },
-      { label: 'Price', value: 'Request price on WhatsApp' },
+      { label: 'Pack size', value: '500 ml' },
+      { label: 'Price', value: 'Rs. 320 per 500 ml bottle' },
     ],
     ur: {
       name: 'ایچ ایس ہینڈ واش',
@@ -173,8 +175,9 @@ export const PRODUCTS: Product[] = [
       description: [
         'HS Hand Wash ایک لیکوئڈ ہینڈ واش ہے جو HS لوگو والی پمپ ڈسپنسر بوتل میں فراہم کیا جاتا ہے۔',
         'یہ پانچ رنگوں میں دستیاب ہے: نیلا، نارنجی، شفاف، جامنی اور گلابی۔',
-        'موجودہ پیک سائز، خوشبو کی تفصیل اور قیمتوں کے لیے ہم سے واٹس ایپ پر پوچھیں۔',
+        'ہر بوتل 500 ملی لیٹر کی ہے اور اس کی قیمت Rs. 320 ہے۔ خوشبو کی تفصیل، دستیابی اور تھوک مقدار کے لیے ہم سے واٹس ایپ پر پوچھیں۔',
       ],
+      size: '500 ملی لیٹر',
       variants: { blue: 'نیلا', orange: 'نارنجی', transparent: 'شفاف', purple: 'جامنی', pink: 'گلابی' },
       imageAlts: [
         'نیلے، نارنجی، شفاف، جامنی اور گلابی رنگ کی HS Hand Wash پمپ بوتلیں',
@@ -182,13 +185,13 @@ export const PRODUCTS: Product[] = [
       ],
       seoTitle: 'ایچ ایس ہینڈ واش – کراچی میں لیکوئڈ ہینڈ واش | HS Hygiene',
       seoDescription:
-        'HS Hand Wash لیکوئڈ ہینڈ واش نیلی، نارنجی، شفاف، جامنی اور گلابی پمپ بوتلوں میں۔ کراچی، پاکستان میں قیمت پوچھیں اور واٹس ایپ پر آرڈر کریں۔',
+        'HS Hand Wash لیکوئڈ ہینڈ واش، 500 ملی لیٹر، نیلی، نارنجی، شفاف، جامنی اور گلابی پمپ بوتلوں میں۔ قیمت Rs. 320۔ کراچی، پاکستان میں واٹس ایپ پر آرڈر کریں۔',
       specs: [
         { label: 'کیٹیگری', value: 'لیکوئڈ ہینڈ واش' },
         { label: 'کنٹینر', value: 'پمپ ڈسپنسر بوتل' },
         { label: 'رنگ', value: 'نیلا، نارنجی، شفاف، جامنی، گلابی' },
-        { label: 'پیک سائز', value: 'واٹس ایپ پر پوچھیں' },
-        { label: 'قیمت', value: 'قیمت واٹس ایپ پر پوچھیں' },
+        { label: 'پیک سائز', value: '500 ملی لیٹر' },
+        { label: 'قیمت', value: 'Rs. 320 فی 500 ملی لیٹر بوتل' },
       ],
     },
   },

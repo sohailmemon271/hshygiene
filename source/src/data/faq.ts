@@ -6,7 +6,7 @@ export const HOME_FAQ_UR = [
   },
   {
     q: 'قیمتیں کیا ہیں؟',
-    a: 'قیمتیں ابھی ویب سائٹ پر درج نہیں ہیں۔ “قیمت واٹس ایپ پر پوچھیں” کا بٹن استعمال کریں، ہم آپ کو مطلوبہ پروڈکٹس اور مقدار کی موجودہ قیمتیں بتا دیں گے۔',
+    a: 'HS Hand Wash (500 ملی لیٹر) کی قیمت Rs. 320 ہے۔ باقی قیمتیں ابھی ویب سائٹ پر درج نہیں ہیں: “واٹس ایپ پر قیمت” کا بٹن استعمال کریں، ہم آپ کو مطلوبہ پروڈکٹس اور مقدار کی موجودہ قیمتیں بتا دیں گے۔',
   },
   {
     q: 'اس وقت کون سی پروڈکٹس دستیاب ہیں؟',
@@ -33,7 +33,7 @@ export const HOME_FAQ = [
   },
   {
     q: 'What are the prices?',
-    a: 'Prices are not listed on the website yet. Use the Request Price on WhatsApp button and we will share current prices for the products and quantities you need.',
+    a: 'HS Hand Wash (500 ml) is Rs. 320. Other prices are not listed on the website yet: use the Price on WhatsApp button and we will share current prices for the products and quantities you need.',
   },
   {
     q: 'Which products are available right now?',
