@@ -1,6 +1,6 @@
 # HS Hygiene
 
-> HS Hygiene is a cleaning and hygiene products brand in Karachi, Pakistan, offering liquid hand wash and dishwashing liquid. Orders and inquiries are handled on WhatsApp (+923212116197). HS Hand Wash (500 ml) is Rs. 320; other prices are shared on request. The website is available in English and Urdu (اردو): every English page has an Urdu version under /ur/.
+> HS Hygiene is a cleaning and hygiene products brand in Karachi, Pakistan, offering liquid hand wash and dishwashing liquid. Orders and inquiries are handled on WhatsApp (+923212116197). HS Hand Wash (500 ml) is Rs. 320 and HS Dish Wash (250 ml) is Rs. 180; bulk prices are shared on request. The website is available in English and Urdu (اردو): every English page has an Urdu version under /ur/.
 
 This file is an optional, experimental summary for AI systems. It is not a ranking requirement.
 
@@ -8,7 +8,7 @@ This file is an optional, experimental summary for AI systems. It is not a ranki
 - [Home](https://hshygiene.com/): brand overview and featured products
 - [Shop](https://hshygiene.com/shop/): all products
 - [HS Hand Wash](https://hshygiene.com/products/hs-hand-wash/): pump-bottle liquid hand wash, 500 ml, Rs. 320, in blue, orange, transparent, purple and pink
-- [HS Dish Wash - Lemon](https://hshygiene.com/products/hs-dish-wash-lemon/): lemon dishwashing liquid, 500 ml pack shown
+- [HS Dish Wash - Lemon](https://hshygiene.com/products/hs-dish-wash-lemon/): lemon dishwashing liquid, 250 ml, Rs. 180
 - [Wholesale and bulk](https://hshygiene.com/wholesale/)
 - [About](https://hshygiene.com/about/) · [Contact](https://hshygiene.com/contact/)
 - [Refund and Return Policy](https://hshygiene.com/refund-policy/) · [Shipping](https://hshygiene.com/shipping-policy/) · [Privacy](https://hshygiene.com/privacy-policy/) · [Terms](https://hshygiene.com/terms-and-conditions/)
@@ -17,7 +17,7 @@ This file is an optional, experimental summary for AI systems. It is not a ranki
 - [ہوم](https://hshygiene.com/ur/): برانڈ کا تعارف اور نمایاں پروڈکٹس
 - [شاپ](https://hshygiene.com/ur/shop/): تمام پروڈکٹس
 - [ایچ ایس ہینڈ واش](https://hshygiene.com/ur/products/hs-hand-wash/): پمپ بوتل میں 500 ملی لیٹر لیکوئڈ ہینڈ واش، Rs. 320، پانچ رنگوں میں
-- [ایچ ایس ڈش واش لیمن](https://hshygiene.com/ur/products/hs-dish-wash-lemon/): لیمن ڈش واش لیکوئڈ، 500 ملی لیٹر
+- [ایچ ایس ڈش واش لیمن](https://hshygiene.com/ur/products/hs-dish-wash-lemon/): لیمن ڈش واش لیکوئڈ، 250 ملی لیٹر، Rs. 180
 - [ہول سیل اور بلک](https://hshygiene.com/ur/wholesale/)
 - [ہمارے بارے میں](https://hshygiene.com/ur/about/) · [رابطہ](https://hshygiene.com/ur/contact/)
 - [ریفنڈ پالیسی](https://hshygiene.com/ur/refund-policy/) · [شپنگ](https://hshygiene.com/ur/shipping-policy/) · [پرائیویسی](https://hshygiene.com/ur/privacy-policy/) · [شرائط](https://hshygiene.com/ur/terms-and-conditions/)
